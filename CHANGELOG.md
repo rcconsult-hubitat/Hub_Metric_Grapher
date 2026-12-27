@@ -1,6 +1,16 @@
-# Changelog — Hub Metric Graphing
+# Changelog — Hub Metric Grapher
 
-All notable user-facing changes to **Hub Metric Graphing** (`rcHubMetricGraph`) are documented in this file.
+All notable user-facing changes to **Hub Metric Grapher** (`rcHubMetricGraph`) are documented in this file.
+
+## [1.4.2] - 2026-12-27
+
+### Added
+
+- **Hub Footprint, Memory & Storage and Troubleshooting & Data Preservation Guides**: Added detailed storage, RAM, CPU, flash-wear, HPM upgrade, and File Manager data-preservation documentation in `README.md`.
+
+### Changed
+
+- **Renamed to Hub Metric Grapher**: Renamed **Hub Metric Graphing** to **Hub Metric Grapher** (aligning naming across the `Hub *er` suite) while preserving the `rcHubMetricGraph` namespace, all HPM UUIDs, Child Graphs, OAuth dashboard shortlinks, and dedicated `rc_hub_metrics_*` Hubitat File Manager archives seamlessly on upgrade.
 
 ## [1.4.1] - 2026-12-17
 

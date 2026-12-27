@@ -1,9 +1,9 @@
 library(
-    name: "HubMetricGraphingViewEditorHTML",
+    name: "HubMetricGrapherViewEditorHTML",
     namespace: "rcHubMetricGraph",
     author: "Rasmus Christiansen",
     category: "Utility",
-    description: "Sub-App Editor Page HTML, Graph Settings Accordions, and Shared Editor Methods JS for Hub Metric Graphing Graph."
+    description: "Sub-App Editor Page HTML, Graph Settings Accordions, and Shared Editor Methods JS for Hub Metric Grapher Graph."
 )
 
 String getSharedChartPreloadLinks(Boolean includeZoom = false) {
@@ -73,7 +73,7 @@ markOneDone();
 };
 s.onerror = function() {
 s.removeAttribute('data-loading');
-if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Graphing] Failed loading script:', currentUrl);
+if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Failed loading script:', currentUrl);
 markOneDone();
 };
 document.head.appendChild(s);
@@ -365,8 +365,8 @@ String getChildEditorBundleJs() {
             childId: '0',
             parentId: '0',
             dataRevision: 1,
-            suiteTitle: 'Hub Metric Graphing',
-            appTypeName: 'Hub Metric Graphing Graph',
+            suiteTitle: 'Hub Metric Grapher',
+            appTypeName: 'Hub Metric Grapher Graph',
             serverAppLabel: 'Graph',
             rememberChildAccordions: true,
             chartInstances: {},
@@ -462,7 +462,7 @@ String renderSubAppPageHtml(Long childId, String childToken, Map cfg) {
                 <i class="fa-regular fa-triangle-exclamation text-xl"></i>
             </div>
             <div class="text-sm text-900 line-height-3">
-                <strong>OAuth Setup Required on Child App:</strong> Go to <em>Developer Tools &rarr; Apps Code</em>, open <strong>Hub Metric Graphing Graph</strong>, click <strong>OAuth</strong> in the top toolbar, enable it, and click <strong>Update</strong>.
+                <strong>OAuth Setup Required on Child App:</strong> Go to <em>Developer Tools &rarr; Apps Code</em>, open <strong>Hub Metric Grapher Graph</strong>, click <strong>OAuth</strong> in the top toolbar, enable it, and click <strong>Update</strong>.
             </div>
         </div>
     """) : ""
@@ -475,7 +475,7 @@ String renderSubAppPageHtml(Long childId, String childToken, Map cfg) {
                     <span class="flex align-items-center justify-content-center border-circle flex-shrink-0 w-3rem h-3rem p-tag p-tag-info" aria-hidden="true"><i class="fa-regular fa-chart-line text-xl"></i></span>
                     <div class="min-w-0">
                         <div id="childViewHeaderTitle" class="text-xl font-bold text-900" style="overflow-wrap:anywhere;">${viewHeaderTitle.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')}</div>
-                        <div class="text-sm text-600 mt-1">Hub Metric Graphing &middot; Graph</div>
+                        <div class="text-sm text-600 mt-1">Hub Metric Grapher &middot; Graph</div>
                     </div>
                 </div>
             </div>
@@ -534,8 +534,8 @@ String renderSubAppPageHtml(Long childId, String childToken, Map cfg) {
         hubTempScale           : hubTempScale,
         hubTimeFormat          : hubTimeFormat,
         dataRevision           : dataRev,
-        suiteTitle             : "Hub Metric Graphing",
-        appTypeName            : "Hub Metric Graphing Graph",
+        suiteTitle             : "Hub Metric Grapher",
+        appTypeName            : "Hub Metric Grapher Graph",
         serverAppLabel         : (app.label ?: viewHeaderTitle).toString(),
         apiUpdatePath          : apiUpdatePath,
         apiFilePath            : apiFilePath,
@@ -590,7 +590,7 @@ String renderSubAppPageHtml(Long childId, String childToken, Map cfg) {
 
     if (childToken) {
         String jsUrl = "/apps/api/${childIdStr}/api/asset?k=editor_js&v=${CHILD_STATIC_VERSION}_${parentStaticVer}&m=${modeSuffixEnc}&access_token=${tokenEnc}"
-        sb.append("""<script>(function(){var b=${bootJson},fn='${mountFn}',u='${jsUrl}';try{if(b&&b.initBatchUrl&&!window._rcMetricDateFileCache){window._rcMetricInitBatchFetch={key:b.initBatchKey,p:fetch(b.initBatchUrl).then(function(r){return(r&&r.ok&&!r.redirected)?r.text():'';}).catch(function(){return '';})};}}catch(ePf){}try{var pId=String((b&&b.parentId)||'').trim(),bar=document.getElementById('divAppUISettings');if(pId&&pId!=='0'&&bar&&!document.getElementById('rcBackToParentWrap')){var pUrl='/installedapp/configure/'+encodeURIComponent(pId)+'/mainPage',w=document.createElement('div'),a=document.createElement('a'),ic=document.createElement('i'),ttl='Back to '+((b&&b.suiteTitle)||'Hub Metric Graphing'),tEl=document.getElementById('divAppUIAppTitle');w.id='rcBackToParentWrap';w.className='p-2';a.id='rcBackToParentLink';a.className='no-underline';a.href=pUrl;a.title=ttl;a.setAttribute('aria-label',ttl);var goP=function(ev){if(ev&&(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||(ev.button!=null&&ev.button!==0)))return;if(ev){ev.preventDefault();ev.stopPropagation();}window.location.href=pUrl;};a.addEventListener('click',goP);a.addEventListener('keydown',function(ev){if(ev&&(ev.key==='Enter'||ev.key===' '))goP(ev);});ic.className='fa-regular fa-arrow-left text-2xl';a.appendChild(ic);w.appendChild(a);if(tEl&&tEl.parentElement===bar)bar.insertBefore(w,tEl.nextSibling);else bar.insertBefore(w,bar.firstChild);}}catch(eB){}if(typeof window[fn]==='function'){window[fn](b);return;}var s=document.createElement('script');s.src=u;s.async=false;s.onload=function(){if(typeof window[fn]==='function')window[fn](b);};document.head.appendChild(s);})();</script>""")
+        sb.append("""<script>(function(){var b=${bootJson},fn='${mountFn}',u='${jsUrl}';try{if(b&&b.initBatchUrl&&!window._rcMetricDateFileCache){window._rcMetricInitBatchFetch={key:b.initBatchKey,p:fetch(b.initBatchUrl).then(function(r){return(r&&r.ok&&!r.redirected)?r.text():'';}).catch(function(){return '';})};}}catch(ePf){}try{var pId=String((b&&b.parentId)||'').trim(),bar=document.getElementById('divAppUISettings');if(pId&&pId!=='0'&&bar&&!document.getElementById('rcBackToParentWrap')){var pUrl='/installedapp/configure/'+encodeURIComponent(pId)+'/mainPage',w=document.createElement('div'),a=document.createElement('a'),ic=document.createElement('i'),ttl='Back to '+((b&&b.suiteTitle)||'Hub Metric Grapher'),tEl=document.getElementById('divAppUIAppTitle');w.id='rcBackToParentWrap';w.className='p-2';a.id='rcBackToParentLink';a.className='no-underline';a.href=pUrl;a.title=ttl;a.setAttribute('aria-label',ttl);var goP=function(ev){if(ev&&(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||(ev.button!=null&&ev.button!==0)))return;if(ev){ev.preventDefault();ev.stopPropagation();}window.location.href=pUrl;};a.addEventListener('click',goP);a.addEventListener('keydown',function(ev){if(ev&&(ev.key==='Enter'||ev.key===' '))goP(ev);});ic.className='fa-regular fa-arrow-left text-2xl';a.appendChild(ic);w.appendChild(a);if(tEl&&tEl.parentElement===bar)bar.insertBefore(w,tEl.nextSibling);else bar.insertBefore(w,bar.firstChild);}}catch(eB){}if(typeof window[fn]==='function'){window[fn](b);return;}var s=document.createElement('script');s.src=u;s.async=false;s.onload=function(){if(typeof window[fn]==='function')window[fn](b);};document.head.appendChild(s);})();</script>""")
     } else {
         sb.append("<script>(function(){")
         sb.append(getChildEditorBundleJs())
@@ -623,7 +623,7 @@ String renderSharedGraphSettingsAccordionHtml() {
                                 <div class="rc-cfg-field">
                                     <label for="subAppNameInput">
                                         <span>Graph Name</span>
-                                        <span class="rc-help-trigger" tabindex="0"><i class="fa-regular fa-circle-question"></i><span class="rc-help-popup">Name of this Graph in Hub Metric Graphing and your Hubitat Apps list. Leave empty or edit as desired.</span></span>
+                                        <span class="rc-help-trigger" tabindex="0"><i class="fa-regular fa-circle-question"></i><span class="rc-help-popup">Name of this Graph in Hub Metric Grapher and your Hubitat Apps list. Leave empty or edit as desired.</span></span>
                                     </label>
                                     <input type="text" id="subAppNameInput" class="p-inputtext p-component w-full border-round-3xl" placeholder="e.g. All metrics" aria-label="Graph Name" data-pc-name="inputtext" data-pc-section="root">
                                 </div>
@@ -856,7 +856,7 @@ String getSharedEditorMethodsJs() {
             if (window.frameElement && !window.frameElement.isConnected) return;
             self._syncingHostHeader = true;
             try {
-                var suiteTitle = self.suiteTitle || 'Hub Metric Graphing';
+                var suiteTitle = self.suiteTitle || 'Hub Metric Grapher';
                 var candidates = [];
                 function addCandidate(s) {
                     var t = String(s || '').trim();

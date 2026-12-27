@@ -1,9 +1,9 @@
 library(
-    name: "HubMetricGraphingDashboardUI",
+    name: "HubMetricGrapherDashboardUI",
     namespace: "rcHubMetricGraph",
     author: "Rasmus Christiansen",
     category: "Utility",
-    description: "Shared UI2 CSS/Prelude, Sub-App Accordion HTML, and Shared Data/Live Polling JS for Hub Metric Graphing."
+    description: "Shared UI2 CSS/Prelude, Sub-App Accordion HTML, and Shared Data/Live Polling JS for Hub Metric Grapher."
 )
 
 String getSharedUi2HeadLinks() {
@@ -206,7 +206,7 @@ if (!bodyParams.get('_action_update')) bodyParams.set('_action_update', 'Done');
 }
 fetch('/installedapp/update/json', {
 method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest' }, body: bodyParams.toString()
-}).then(function(resp) { if (resp && resp.ok && (!resp.redirected || String(resp.url || '').indexOf('/login') === -1)) { try { localStorage.setItem(storageFlag, 'true'); sessionStorage.setItem(storageFlag, 'true'); } catch (eS) {} } }).catch(function(err) { if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Graphing] Auto-commit failed:', err && err.message ? err.message : err); });
+}).then(function(resp) { if (resp && resp.ok && (!resp.redirected || String(resp.url || '').indexOf('/login') === -1)) { try { localStorage.setItem(storageFlag, 'true'); sessionStorage.setItem(storageFlag, 'true'); } catch (eS) {} } }).catch(function(err) { if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Auto-commit failed:', err && err.message ? err.message : err); });
 } catch (eCommit) {}
 }, 150);
 };
@@ -777,7 +777,7 @@ var apiText = await apiResp.text();
 if (apiText && !self.isHtmlResponseText(apiText)) return apiText;
 }
 } catch (eApi) {
-if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Graphing] Failed fetching metric file for ' + d + ':', eApi && eApi.message ? eApi.message : eApi);
+if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Failed fetching metric file for ' + d + ':', eApi && eApi.message ? eApi.message : eApi);
 }
 }
 return '';
@@ -845,7 +845,7 @@ if (rawOutMap) rawOutMap[rawPrefix + d] = fTxt;
 }
 return true;
 } catch (eBatch) {
-if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Graphing] Batch metric fetch failed:', eBatch && eBatch.message ? eBatch.message : eBatch);
+if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Batch metric fetch failed:', eBatch && eBatch.message ? eBatch.message : eBatch);
 return false;
 }
 },
@@ -957,7 +957,7 @@ return;
 }
 }
 } catch (eApiLive) {
-if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Graphing] Live metric poll failed:', eApiLive && eApiLive.message ? eApiLive.message : eApiLive);
+if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Live metric poll failed:', eApiLive && eApiLive.message ? eApiLive.message : eApiLive);
 }
 }
 try {
@@ -981,7 +981,7 @@ if (!self.isParentMainPage && self.onLivePointPolled) await self.onLivePointPoll
 }
 }
 } catch (e) {
-if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Graphing] Fallback memory poll failed:', e && e.message ? e.message : e);
+if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Fallback memory poll failed:', e && e.message ? e.message : e);
 }
 },
 startLivePolling: function() {

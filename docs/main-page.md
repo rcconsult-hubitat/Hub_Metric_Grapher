@@ -1,10 +1,10 @@
 [← Back to Overview](../README.md) · **Main Dashboard** · [Child Graphs & Dashboard Embedding](child-graphs.md) · [Configuration & Collection Settings](configuration.md)
 
-# Main Dashboard — Hub Metric Graphing
+# Main Dashboard — Hub Metric Grapher
 
-The **Hub Metric Graphing** main page gives you a real-time overview of your Hubitat hub's background metric collection, instant access to the ready-made **`All metrics`** Graph and any custom Graphs you create, a live sortable table of current hub diagnostics, and tools to backfill hub event markers, export/import history, or reset storage.
+The **Hub Metric Grapher** main page gives you a real-time overview of your Hubitat hub's background metric collection, instant access to the ready-made **`All metrics`** Graph and any custom Graphs you create, a live sortable table of current hub diagnostics, and tools to backfill hub event markers, export/import history, or reset storage.
 
-![Hub Metric Graphing Main Dashboard](images/main-page.png)
+![Hub Metric Grapher Main Dashboard](images/main-page.png)
 
 ---
 
@@ -29,7 +29,7 @@ Three KPI cards and a live status bar summarize hub monitoring health and local 
    - **One-Click Pause / Resume (Gauge Icon)**: Click the circular **gauge icon** on the left side of the card to pause or resume background 1-minute polling and event capture immediately—without opening settings or touching stored archives. Green indicates active collection; red indicates paused collection.
    - **Configure Button**: Opens [Configuration & Collection Settings](configuration.md) directly from the card.
 2. **Graphs**
-   - Shows the number of saved **Hub Metric Graphing Graph** child apps configured for previews, interactive fullscreen views, and dashboard SVG tiles.
+   - Shows the number of saved **Hub Metric Grapher Graph** child apps configured for previews, interactive fullscreen views, and dashboard SVG tiles.
 3. **Days Recorded**
    - Shows how many calendar days of hub telemetry are available and the exact count of `rc_hub_metrics_*` daily files stored in Hubitat File Manager.
 
@@ -43,7 +43,7 @@ Directly beneath the KPI cards, the **Status Summary Row** displays:
 
 ## 3. Graph Management
 
-When you first open **Hub Metric Graphing**, it automatically creates a ready-to-use **`All metrics`** Graph so you can view charts immediately without manual setup. You can also build unlimited custom **Graphs**—for example, *Memory & Database*, *CPU & Thermal*, or *Gateway Network Quality*.
+When you first open **Hub Metric Grapher**, it automatically creates a ready-to-use **`All metrics`** Graph so you can view charts immediately without manual setup. You can also build unlimited custom **Graphs**—for example, *Memory & Database*, *CPU & Thermal*, or *Gateway Network Quality*.
 
 - **Existing Graphs**:
   - Lists every saved Graph alphabetically with summary pills displaying its configured time preset, granularity, visible metric count/list, and enabled **Event Annotations** summary (sorted alphabetically).

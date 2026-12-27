@@ -1,9 +1,9 @@
 library(
-    name: "HubMetricGraphingViewEditorInit",
+    name: "HubMetricGrapherViewEditorInit",
     namespace: "rcHubMetricGraph",
     author: "Rasmus Christiansen",
     category: "Utility",
-    description: "Sub-App Interactive Editor Initialization and Chart Endpoint Configuration JS for Hub Metric Graphing Graph."
+    description: "Sub-App Interactive Editor Initialization and Chart Endpoint Configuration JS for Hub Metric Grapher Graph."
 )
 
 String getSubAppInitJs() {
@@ -806,7 +806,7 @@ String getSubAppInitJs() {
                     if (self.updateChildAccordionBadges) self.updateChildAccordionBadges();
                 }
             } catch (err) {
-                if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Graphing] Failed saving Graph configuration:', err && err.message ? err.message : err);
+                if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Failed saving Graph configuration:', err && err.message ? err.message : err);
             } finally {
                 self._isSaving = false;
                 if (self._pendingSave) {

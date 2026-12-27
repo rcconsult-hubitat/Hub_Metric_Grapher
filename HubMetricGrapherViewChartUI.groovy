@@ -1,9 +1,9 @@
 library(
-    name: "HubMetricGraphingViewChartUI",
+    name: "HubMetricGrapherViewChartUI",
     namespace: "rcHubMetricGraph",
     author: "Rasmus Christiansen",
     category: "Utility",
-    description: "Chart.js Dashboard Renderer, Fullscreen Standalone View, and Multi-Graph SVG Renderer for Hub Metric Graphing Graph."
+    description: "Chart.js Dashboard Renderer, Fullscreen Standalone View, and Multi-Graph SVG Renderer for Hub Metric Grapher Graph."
 )
 
 String getDashboardChartJs(Boolean isStandalone = false) {
@@ -1113,7 +1113,7 @@ String generateStandaloneHtml(Map savedConfigMap = null) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="same-origin">
-<title>Hub Metric Graphing</title>
+<title>Hub Metric Grapher</title>
 <link id="rcUi2ThemeCssLink" rel="stylesheet" href="/ui2/themes/${initThemeDir}/theme.css">
 <link rel="stylesheet" href="/ui2/css/primevue.min.css">
 <link rel="stylesheet" href="/ui2/css/primeflex.min.css">

@@ -8,7 +8,7 @@ import java.util.zip.GZIPOutputStream
 @Field static ConcurrentHashMap<String, Map> MEMORY_CACHE = new ConcurrentHashMap<String, Map>()
 @Field static ConcurrentHashMap<String, List<String>> WRITE_BUFFER = new ConcurrentHashMap<String, List<String>>()
 @Field static ConcurrentHashMap<String, Map> BACKFILL_STATUS = new ConcurrentHashMap<String, Map>()
-@Field static final String STATIC_BUNDLE_VERSION = "v84"
+@Field static final String STATIC_BUNDLE_VERSION = "v85"
 @Field static final Pattern LIB_MARKER_PATTERN = ~/ \/\/ library marker [A-Za-z0-9_.:-]+, line \d+/
 @Field static final Pattern LINE_EDGE_WS_PATTERN = ~/(?m)^[ \t]+|[ \t]+$/
 @Field static final Pattern BLANK_LINES_PATTERN = ~/\r?\n(?:\r?\n)+/
@@ -42,12 +42,12 @@ import java.util.zip.GZIPOutputStream
 ]
 
 definition(
-    name: "Hub Metric Graphing",
+    name: "Hub Metric Grapher",
     namespace: "rcHubMetricGraph",
     author: "Rasmus Christiansen",
     description: "Diagnostic monitor with Dark/Light Theme Auto-Toggle, resilient Chart.js rendering, Metric-Embedded Event Annotations, native File Manager GZIP rollover, hardened endpoints, native Hubitat UI2 styling, and Child Graph Sub-Apps.",
     category: "Utility",
-    version: "1.4.0",
+    version: "1.4.2",
     iconUrl: "",
     iconX2Url: "",
     installOnOpen: true,
@@ -95,20 +95,20 @@ String sanitizeLogMessage(String msg) {
 
 void debugLog(String msg) {
     if (isDebugEnabled()) {
-        log.debug("[Hub Metric Graphing #${app.id}] ${sanitizeLogMessage(msg)}")
+        log.debug("[Hub Metric Grapher #${app.id}] ${sanitizeLogMessage(msg)}")
     }
 }
 
 void warnLog(String msg) {
-    log.warn("[Hub Metric Graphing #${app.id}] ${sanitizeLogMessage(msg)}")
+    log.warn("[Hub Metric Grapher #${app.id}] ${sanitizeLogMessage(msg)}")
 }
 
 void errorLog(String msg) {
-    log.error("[Hub Metric Graphing #${app.id}] ${sanitizeLogMessage(msg)}")
+    log.error("[Hub Metric Grapher #${app.id}] ${sanitizeLogMessage(msg)}")
 }
 
 void logsOff() {
-    log.info("[Hub Metric Graphing #${app.id}] Debug logging automatically disabled after 30 minutes.")
+    log.info("[Hub Metric Grapher #${app.id}] Debug logging automatically disabled after 30 minutes.")
     app.updateSetting("enableDebug", [value: "false", type: "bool"])
 }
 
@@ -653,7 +653,7 @@ void ensureInitialInstallAndDefaultChild() {
             int viewNum = (state.nextViewId as Integer)
             state.nextViewId = viewNum + 1
             List<String> allMetrics = new ArrayList<String>(buildActiveMetricOptions().keySet())
-            def childApp = addChildApp("rcHubMetricGraph", "Hub Metric Graphing Graph", "All metrics", [:])
+            def childApp = addChildApp("rcHubMetricGraph", "Hub Metric Grapher Graph", "All metrics", [:])
             Map initPayload = [
                 label      : "All metrics",
                 metrics    : allMetrics,
@@ -1098,7 +1098,7 @@ def handleApiSaveView() {
         int viewNum = (state.nextViewId as Integer)
         state.nextViewId = viewNum + 1
 
-        def childApp = addChildApp("rcHubMetricGraph", "Hub Metric Graphing Graph", "Graph #${viewNum}", [:])
+        def childApp = addChildApp("rcHubMetricGraph", "Hub Metric Grapher Graph", "Graph #${viewNum}", [:])
         Map viewConfig = childApp.saveViewConfigFromParent(reqData, viewNum)
         updateCachedChildViewEntry(childApp.id as Long, viewConfig)
 
@@ -1112,7 +1112,7 @@ def handleApiSaveView() {
         errorLog("handleApiSaveView exception: ${e.message}")
         return render(status: 400, contentType: "application/json; charset=utf-8", data: groovy.json.JsonOutput.toJson([
             success: false,
-            error: "Failed to create Graph. Please verify 'Hub Metric Graphing Graph' is installed and OAuth-enabled in Apps Code."
+            error: "Failed to create Graph. Please verify 'Hub Metric Grapher Graph' is installed and OAuth-enabled in Apps Code."
         ]))
     }
 }
@@ -1190,12 +1190,12 @@ def handleApiToggleEnabled() {
             flushWriteBuffer()
             unschedule("takeMeasurement")
             unschedule("nightlyGzipCleanup")
-            log.info("[Hub Metric Graphing #${app.id}] Data collection disabled (via UI).")
+            log.info("[Hub Metric Grapher #${app.id}] Data collection disabled (via UI).")
         } else {
             schedule("0 * * ? * *", "takeMeasurement")
             schedule("0 2 0 * * ?", "nightlyGzipCleanup")
             runIn(1, "takeMeasurement")
-            log.info("[Hub Metric Graphing #${app.id}] Data collection enabled (via UI).")
+            log.info("[Hub Metric Grapher #${app.id}] Data collection enabled (via UI).")
         }
         return render(contentType: "application/json; charset=utf-8", data: groovy.json.JsonOutput.toJson([
             success    : true,
@@ -1541,6 +1541,6 @@ void persistMeasurementRecord(Map context) {
     }
 }
 
-#include rcHubMetricGraph.HubMetricGraphingDashboardUI
-#include rcHubMetricGraph.HubMetricGraphingPageUI
-#include rcHubMetricGraph.HubMetricGraphingStorage
+#include rcHubMetricGraph.HubMetricGrapherDashboardUI
+#include rcHubMetricGraph.HubMetricGrapherPageUI
+#include rcHubMetricGraph.HubMetricGrapherStorage

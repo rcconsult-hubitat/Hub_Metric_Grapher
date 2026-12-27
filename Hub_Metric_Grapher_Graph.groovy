@@ -4,7 +4,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.regex.Pattern
 
 @Field static ConcurrentHashMap<String, String> CHILD_STATIC_CACHE = new ConcurrentHashMap<String, String>()
-@Field static final String CHILD_STATIC_VERSION = "v63"
+@Field static final String CHILD_STATIC_VERSION = "v64"
 @Field static final Pattern LIB_MARKER_PATTERN = ~/ \/\/ library marker [A-Za-z0-9_.:-]+, line \d+/
 @Field static final Pattern LINE_EDGE_WS_PATTERN = ~/(?m)^[ \t]+|[ \t]+$/
 @Field static final Pattern BLANK_LINES_PATTERN = ~/\r?\n(?:\r?\n)+/
@@ -16,13 +16,13 @@ import java.util.regex.Pattern
 @Field static final Pattern LOG_TOKEN_REDACT_PATTERN = Pattern.compile('(?i)(access_token|editor_key|token|api_key|apikey|secret|password|authorization)=([^\\s&",;\']+)')
 
 definition(
-    name: "Hub Metric Graphing Graph",
+    name: "Hub Metric Grapher Graph",
     namespace: "rcHubMetricGraph",
     author: "Rasmus Christiansen",
-    parent: "rcHubMetricGraph:Hub Metric Graphing",
-    description: "Child Graph sub-app for configuring, previewing, and rendering interactive Fullscreen and multi-graph SVG views for Hub Metric Graphing.",
+    parent: "rcHubMetricGraph:Hub Metric Grapher",
+    description: "Child Graph sub-app for configuring, previewing, and rendering interactive Fullscreen and multi-graph SVG views for Hub Metric Grapher.",
     category: "Utility",
-    version: "1.4.0",
+    version: "1.4.2",
     iconUrl: "",
     iconX2Url: "",
     installOnOpen: true,
@@ -56,17 +56,17 @@ String sanitizeLogMessage(String msg) {
 void debugLog(String msg) {
     try {
         if (parent?.isDebugEnabled()) {
-            log.debug("[Hub Metric Graphing Graph #${app.id}] ${sanitizeLogMessage(msg)}")
+            log.debug("[Hub Metric Grapher Graph #${app.id}] ${sanitizeLogMessage(msg)}")
         }
     } catch (Exception ignored) {}
 }
 
 void warnLog(String msg) {
-    log.warn("[Hub Metric Graphing Graph #${app.id}] ${sanitizeLogMessage(msg)}")
+    log.warn("[Hub Metric Grapher Graph #${app.id}] ${sanitizeLogMessage(msg)}")
 }
 
 void errorLog(String msg) {
-    log.error("[Hub Metric Graphing Graph #${app.id}] ${sanitizeLogMessage(msg)}")
+    log.error("[Hub Metric Grapher Graph #${app.id}] ${sanitizeLogMessage(msg)}")
 }
 
 String stripLibraryMarkers(String s) {
@@ -221,7 +221,7 @@ void ensureToken() {
             createAccessToken()
             debugLog("OAuth access token generated for Child Sub-App.")
         } catch (Exception e) {
-            warnLog("Failed to generate OAuth token (verify OAuth is enabled on Hub Metric Graphing Graph in Apps Code): ${e.message}")
+            warnLog("Failed to generate OAuth token (verify OAuth is enabled on Hub Metric Grapher Graph in Apps Code): ${e.message}")
         }
     }
     if (!state.editorKey) {
@@ -590,6 +590,6 @@ def renderCompactSvgEndpoint() {
     return render(contentType: "text/html; charset=utf-8", data: html)
 }
 
-#include rcHubMetricGraph.HubMetricGraphingViewChartUI
-#include rcHubMetricGraph.HubMetricGraphingViewEditorHTML
-#include rcHubMetricGraph.HubMetricGraphingViewEditorInit
+#include rcHubMetricGraph.HubMetricGrapherViewChartUI
+#include rcHubMetricGraph.HubMetricGrapherViewEditorHTML
+#include rcHubMetricGraph.HubMetricGrapherViewEditorInit

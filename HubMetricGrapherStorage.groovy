@@ -1,9 +1,9 @@
 library(
-    name: "HubMetricGraphingStorage",
+    name: "HubMetricGrapherStorage",
     namespace: "rcHubMetricGraph",
     author: "Rasmus Christiansen",
     category: "Utility",
-    description: "Hub File I/O, GZIP Rollover, Columnar Delta Encoding, and Historical Event Backfill for Hub Metric Graphing."
+    description: "Hub File I/O, GZIP Rollover, Columnar Delta Encoding, and Historical Event Backfill for Hub Metric Grapher."
 )
 
 String sanitizeFilenameForLog(String fileName) {

@@ -1,9 +1,9 @@
 library(
-    name: "HubMetricGraphingPageUI",
+    name: "HubMetricGrapherPageUI",
     namespace: "rcHubMetricGraph",
     author: "Rasmus Christiansen",
     category: "Utility",
-    description: "Main Dashboard Page, Metric Collection Config Page, View Management JS, and Dashboard Actions JS for Hub Metric Graphing."
+    description: "Main Dashboard Page, Metric Collection Config Page, View Management JS, and Dashboard Actions JS for Hub Metric Grapher."
 )
 
 Map mainPage(Map params = null) {
@@ -465,7 +465,7 @@ var bar = document.getElementById('divAppUISettings');
 var appIdStr = String((boot && boot.appId) || '').trim();
 if (!bar || !appIdStr || appIdStr === '0' || document.getElementById('rcBackToParentWrap')) return;
 var pUrl = '/installedapp/configure/' + encodeURIComponent(appIdStr) + '/mainPage';
-var ttl = 'Back to Hub Metric Graphing';
+var ttl = 'Back to Hub Metric Grapher';
 var w = document.createElement('div');
 w.id = 'rcBackToParentWrap';
 w.className = 'p-2';
@@ -791,7 +791,7 @@ if (d.hubDisabled && wantEn) self.showNoticeModal('App Disabled in Hubitat', 'Th
 self.showNoticeModal('Toggle Failed', (d && d.error) || 'Could not update collection status.', true);
 }
 } catch (err) {
-if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Graphing] Toggle collection failed:', err && err.message ? err.message : err);
+if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Toggle collection failed:', err && err.message ? err.message : err);
 self.showNoticeModal('Toggle Failed', 'Network error while toggling data collection.', true);
 } finally {
 togBtn.disabled = false;
@@ -932,7 +932,7 @@ var data = await resp.json();
 if (resp.ok && data && data.success) { self.savedViews = data.savedViews || {}; self.renderSubAppList(); }
 else { btn.disabled = false; btn.innerHTML = '<span class="p-button-icon p-button-icon-left fa-regular fa-trash-can"></span><span class="p-button-label">Delete</span>'; }
 } catch (err) {
-if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Graphing] Delete Graph failed:', err && err.message ? err.message : err);
+if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Delete Graph failed:', err && err.message ? err.message : err);
 btn.disabled = false; btn.innerHTML = '<span class="p-button-icon p-button-icon-left fa-regular fa-trash-can"></span><span class="p-button-label">Delete</span>';
 }
 }
@@ -971,7 +971,7 @@ self.viewsLoaded = true;
 self.renderSubAppList();
 }
 } catch (err) {
-if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Graphing] Refresh Graph list failed:', err && err.message ? err.message : err);
+if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Refresh Graph list failed:', err && err.message ? err.message : err);
 if (self.viewsLoaded === false) {
 self.viewsLoaded = true;
 self.renderSubAppList();
@@ -1024,11 +1024,11 @@ if (nameInput) nameInput.value = '';
 triggerBtn.innerHTML = '<span class="p-button-icon p-button-icon-left fa-regular fa-check"></span><span class="p-button-label">Saved!</span>';
 setTimeout(function() { triggerBtn.innerHTML = origHtml; if (saveBtn) saveBtn.disabled = false; if (saveOpenBtn) saveOpenBtn.disabled = false; }, 1500);
 } else {
-self.showNoticeModal('Could Not Create Graph', data && data.error ? data.error : 'Failed to create Graph. Ensure Hub Metric Graphing Graph is installed and OAuth-enabled in Apps Code.', true);
+self.showNoticeModal('Could Not Create Graph', data && data.error ? data.error : 'Failed to create Graph. Ensure Hub Metric Grapher Graph is installed and OAuth-enabled in Apps Code.', true);
 triggerBtn.innerHTML = origHtml; if (saveBtn) saveBtn.disabled = false; if (saveOpenBtn) saveOpenBtn.disabled = false;
 }
 } catch (err) {
-if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Graphing] Create Graph failed:', err && err.message ? err.message : err);
+if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Create Graph failed:', err && err.message ? err.message : err);
 self.showNoticeModal('Could Not Create Graph', err && err.message ? err.message : 'Unexpected network error.', true);
 triggerBtn.innerHTML = origHtml; if (saveBtn) saveBtn.disabled = false; if (saveOpenBtn) saveOpenBtn.disabled = false;
 }
@@ -1342,7 +1342,7 @@ if (!pollStopped && st && st.success && st.running && st.message) {
 }
 }
 } catch (ep) {
-if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Graphing] Backfill status poll failed:', ep && ep.message ? ep.message : ep);
+if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Backfill status poll failed:', ep && ep.message ? ep.message : ep);
 } finally {
 pollBusy = false;
 }
@@ -1429,7 +1429,7 @@ if (importRetroIcon) importRetroIcon.className = 'p-button-icon p-button-icon-le
 if (importRetroErr) { importRetroErr.textContent = 'Error: ' + errDetail; importRetroErr.style.display = 'block'; }
 }
 } catch (err) {
-if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Graphing] Retroactive event backfill failed:', err && err.message ? err.message : err);
+if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Retroactive event backfill failed:', err && err.message ? err.message : err);
 pollStopped = true;
 if (pollTimer) clearInterval(pollTimer);
 if (importRetroIcon) importRetroIcon.className = 'p-button-icon p-button-icon-left fa-regular fa-triangle-exclamation';
@@ -1450,7 +1450,7 @@ self.showConfirmModal({
 title: 'Clear All Data', htmlMessage: 'This will permanently remove all historical daily data files. Are you sure?', confirmText: 'Clear All Data',
 onConfirm: async function() {
 clearBtn.disabled = true; clearBtn.textContent = 'Clearing...';
-try { await fetch(self.apiClearPath, { method: 'POST' }); } catch (err) { if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Graphing] Clear data failed:', err && err.message ? err.message : err); }
+try { await fetch(self.apiClearPath, { method: 'POST' }); } catch (err) { if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Clear data failed:', err && err.message ? err.message : err); }
 window.location.reload();
 }
 });

@@ -1,16 +1,16 @@
 [← Back to Overview](../README.md) · [Main Dashboard](main-page.md) · **Child Graphs & Dashboard Embedding** · [Configuration & Collection Settings](configuration.md)
 
-# Child Graphs & Dashboard Embedding — Hub Metric Graphing
+# Child Graphs & Dashboard Embedding — Hub Metric Grapher
 
-Every **Hub Metric Graphing Graph** (including the default **`All metrics`** Graph created on install and any custom Graphs you add) is a standalone child app with its own metric selection, display order, event annotation filters, interactive Chart.js editor, **Fullscreen** page, and `2x` HiDPI **SVG** image endpoint. All edits inside a Graph auto-save immediately in the background.
+Every **Hub Metric Grapher Graph** (including the default **`All metrics`** Graph created on install and any custom Graphs you add) is a standalone child app with its own metric selection, display order, event annotation filters, interactive Chart.js editor, **Fullscreen** page, and `2x` HiDPI **SVG** image endpoint. All edits inside a Graph auto-save immediately in the background.
 
-![Hub Metric Graphing Child Graph Editor](images/child-graph-editor.png)
+![Hub Metric Grapher Child Graph Editor](images/child-graph-editor.png)
 
 ---
 
 ## Navigation & Live Summary Badges
 
-- **UI2 Blue Back Arrow (`← Back to Hub Metric Graphing`)**: Located in the Hubitat app header next to the Graph title, returning you to the [Main Dashboard](main-page.md) in a single click.
+- **UI2 Blue Back Arrow (`← Back to Hub Metric Grapher`)**: Located in the Hubitat app header next to the Graph title, returning you to the [Main Dashboard](main-page.md) in a single click.
 - **6 Collapsible Accordions with Live `.rc-meta-pill` Badges**: All three top-level sections (**Graph Settings**, **Preview**, and **Fullscreen and SVG Image URLs**) plus all three nested sub-accordions inside **Graph Settings** (**General Settings**, **Visible Graphs and Display Order**, and **Event Annotations**) show real-time summary pills:
   - **Graph Settings**: e.g., `Latest Month · 1h Avg · 12 / 12 metrics · 18 annotations`
   - **General Settings**: e.g., `Latest Month · 1h Avg · Smooth: Off · Y-Axis: Adjusted · 2 Columns`
@@ -76,7 +76,7 @@ Vertical event markers are overlaid directly onto your metric timelines so you c
 
 The **Preview** accordion (expanded by default) renders live interactive charts matching your standalone **Fullscreen** and **SVG** outputs:
 
-![Hub Metric Graphing Standalone Fullscreen View](images/child-graph-fullscreen.png)
+![Hub Metric Grapher Standalone Fullscreen View](images/child-graph-fullscreen.png)
 
 - **Synchronized Crosshairs & Event Tooltips**: Scrubbing across any chart aligns vertical crosshairs across every visible metric and highlights any system, backup, network, radio, or mode annotations recorded in that time bucket.
 - **Live Incremental Updates & Regional Formatting**: Open Preview and Fullscreen pages poll new 1-minute samples automatically (pausing while the tab is hidden), honor your Hubitat **`°C` / `°F`** temperature scale and **`12h` / `24h`** clock, format dates (`DD/MM` vs. `MM/DD`) and thousand/decimal separators to your browser locale, and preserve peaks on >1,000-point ranges via **LTTB** downsampling.

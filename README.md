@@ -1,8 +1,8 @@
-# Hub Metric Graphing for Hubitat Elevation
+# Hub Metric Grapher for Hubitat Elevation
 
-**Hub Metric Graphing** (`rcHubMetricGraph`) lets you monitor your **Hubitat Elevation** hub's health, memory, CPU, database growth, network quality, and system events over time—directly on your hub with no external servers required. Build customizable interactive or crisp `2x` HiDPI SVG graphs and embed them into any dashboard using a simple shortlink or custom URL parameters.
+**Hub Metric Grapher** (`rcHubMetricGraph`) lets you monitor your **Hubitat Elevation** hub's health, memory, CPU, database growth, network quality, and system events over time—directly on your hub with no external servers required. Build customizable interactive or crisp `2x` HiDPI SVG graphs and embed them into any dashboard using a simple shortlink or custom URL parameters.
 
-![Hub Metric Graphing Interactive Fullscreen Dashboard](docs/images/child-graph-fullscreen.png)
+![Hub Metric Grapher Interactive Fullscreen Dashboard](docs/images/child-graph-fullscreen.png)
 
 ---
 
@@ -21,9 +21,9 @@
 1. **Catching Hub Slowdowns & Memory Leaks Before Crashes**
    Hubitat shows instantaneous hub diagnostics (free OS memory, JVM heap, CPU load), but provides no built-in historical charts. Gradual Free OS memory decay, JVM heap pressure, H2 database growth, or thermal spikes often go unnoticed until automations lag or the hub becomes unresponsive.
 2. **Correlating Performance Changes with Hub Events ("Why Did My Memory Drop?")**
-   Raw numbers alone rarely explain *what* triggered a shift in CPU, memory, or latency. Hub Metric Graphing automatically embeds vertical event annotations onto your timelines whenever a hub reboot, firmware upgrade, cloud/local backup, network interface change, Zigbee/Z-Wave/Matter radio state change, or Location Mode transition occurs—and can even backfill past hub events retroactively.
+   Raw numbers alone rarely explain *what* triggered a shift in CPU, memory, or latency. Hub Metric Grapher automatically embeds vertical event annotations onto your timelines whenever a hub reboot, firmware upgrade, cloud/local backup, network interface change, Zigbee/Z-Wave/Matter radio state change, or Location Mode transition occurs—and can even backfill past hub events retroactively.
 3. **Zero External Servers & Zero Database Bloat**
-   Traditional graphing setups require maintaining external hardware (Raspberry Pi, NAS, InfluxDB, or Grafana), while storing history inside hub app state or virtual devices bloats the hub database and slows down backups. Hub Metric Graphing runs 100% locally on your hub and stores up to **10 years (3,650 days)** of compact daily history (~10 KB/day) without touching your hub database.
+   Traditional graphing setups require maintaining external hardware (Raspberry Pi, NAS, InfluxDB, or Grafana), while storing history inside hub app state or virtual devices bloats the hub database and slows down backups. Hub Metric Grapher runs 100% locally on your hub and stores up to **10 years (3,650 days)** of compact daily history (~10 KB/day) without touching your hub database.
 4. **Drop-In Dashboard & Wall-Tablet Visualization**
    Starts ready out of the box with an automatic **`All metrics`** Graph and lets you build unlimited custom **Graphs**—each providing both an interactive **Fullscreen** page and a responsive **SVG** view, configurable via a permanent **Shortlink** or dynamic **URL query parameters** for Hubitat Dashboards, SharpTools, HD+, ActionTiles, or wall tablets.
 
@@ -64,7 +64,7 @@ The parent app subscribes to hub location events and monitors internal hub/radio
 - Files older than your configured **Data Retention** period (default **365 days**, configurable up to **3,650 days / 10 years**) are automatically purged.
 
 ### 3. Modular Architecture, O(N) Columnar Downsampling & Endpoint Security
-- **Modular Apps & Libraries**: Split cleanly across 2 apps (`Hub Metric Graphing` and `Hub Metric Graphing Graph`) and 6 `#include` libraries (`DashboardUI`, `PageUI`, `Storage`, `ViewChartUI`, `ViewEditorHTML`, `ViewEditorInit`) for fast compilation, automatic first-open install persistence (including the default `All metrics` Graph), and prewarmed immutable CSS/JS asset bundles.
+- **Modular Apps & Libraries**: Split cleanly across 2 apps (`Hub Metric Grapher` and `Hub Metric Grapher Graph`) and 6 `#include` libraries (`DashboardUI`, `PageUI`, `Storage`, `ViewChartUI`, `ViewEditorHTML`, `ViewEditorInit`) for fast compilation, automatic first-open install persistence (including the default `All metrics` Graph), and prewarmed immutable CSS/JS asset bundles.
 - **Direct `O(N)` Columnar Downsampling & Parallel `/api/filesBatch` Prefetch**: Multi-week and multi-month views launch a **parallel `/api/filesBatch` prefetch** during page boot while running **direct `O(N)` columnar downsampling** (`5m`/`15m`/`60m`) straight across Columnar Delta v2 metric arrays without inflating intermediate row Maps. Combined with 45-day raw and 90-entry pre-downsampled server RAM caches, immutable HTTP caching on versioned CSS/JS bundles and completed daily archives, a **browser IndexedDB day cache** (invalidated automatically via `dataRevision` on import, backfill, or clear), and progressive Chart.js canvas reuse, multi-month charts open and redraw almost instantaneously.
 - **Parent & Child Graph Isolation**: Each saved Graph is an independent child app with its own isolated OAuth `access_token` and `editor_key`, interactive Chart.js editor/fullscreen endpoint, and `2x` HiDPI SVG export endpoint.
 - **Hardened Security, Reverse-Proxy Support & Log Hygiene**: Enforces constant-time OAuth validation (`MessageDigest.isEqual`) with `403` `editor_key` privilege separation on mutating routes, origin/subpath-relative URL resolution for HTTPS and reverse proxies, Subresource Integrity (`SRI` SHA-384 hashes) on CDN scripts, `same-origin` referrer policy, CSV formula-injection escaping, strict filename/parameter allowlists, a 20 MB GZIP decompression ceiling, and automatic credential redaction in logs (with 30-minute debug log auto-shutoff).
@@ -86,18 +86,18 @@ The parent app subscribes to hub location events and monitors internal hub/radio
 
 ### Via Hubitat Package Manager (Recommended)
 1. Open **Hubitat Package Manager (HPM)** on your hub.
-2. Search for **Hub Metric Graphing** (via **Search by Keywords** or **Browse by Tags**), or select **Install** -> **From a URL** and paste:
+2. Search for **Hub Metric Grapher** (via **Search by Keywords** or **Browse by Tags**), or select **Install** -> **From a URL** and paste:
    ```text
-   https://raw.githubusercontent.com/rcconsult-hubitat/Hub_Metric_Graphing/main/packageManifest.json
+   https://raw.githubusercontent.com/rcconsult-hubitat/Hub_Metric_Grapher/main/packageManifest.json
    ```
-3. Follow the prompts. HPM will install the **6 required libraries** plus both **Hub Metric Graphing** and **Hub Metric Graphing Graph**, and enable **OAuth** on both apps automatically.
-4. Go to **Apps** -> **Add User App** -> **Hub Metric Graphing** (installs immediately on open and creates a ready-to-use **All metrics** Graph), then explore **[Main Dashboard](docs/main-page.md)**, **[Child Graphs](docs/child-graphs.md)**, and **[Configuration & Collection Settings](docs/configuration.md)**.
+3. Follow the prompts. HPM will install the **6 required libraries** plus both **Hub Metric Grapher** and **Hub Metric Grapher Graph**, and enable **OAuth** on both apps automatically.
+4. Go to **Apps** -> **Add User App** -> **Hub Metric Grapher** (installs immediately on open and creates a ready-to-use **All metrics** Graph), then explore **[Main Dashboard](docs/main-page.md)**, **[Child Graphs](docs/child-graphs.md)**, and **[Configuration & Collection Settings](docs/configuration.md)**.
 
 ### Manual Installation
-1. In Hubitat **Developer Tools -> Libraries Code**, click **New Library** and save all **6 required libraries** first: `HubMetricGraphingDashboardUI.groovy`, `HubMetricGraphingPageUI.groovy`, `HubMetricGraphingStorage.groovy`, `HubMetricGraphingViewChartUI.groovy`, `HubMetricGraphingViewEditorHTML.groovy`, and `HubMetricGraphingViewEditorInit.groovy`.
-2. In **Developer Tools -> Apps Code**, click **New App**, import or paste `Hub_Metric_Graphing.groovy`, click **Save**, then click **OAuth** -> **Enable OAuth in App** -> **Update**.
-3. Click **New App** again, import or paste `Hub_Metric_Graphing_Graph.groovy`, click **Save**, then click **OAuth** -> **Enable OAuth in App** -> **Update**.
-4. Go to **Apps** -> **Add User App** -> **Hub Metric Graphing**.
+1. In Hubitat **Developer Tools -> Libraries Code**, click **New Library** and save all **6 required libraries** first: `HubMetricGrapherDashboardUI.groovy`, `HubMetricGrapherPageUI.groovy`, `HubMetricGrapherStorage.groovy`, `HubMetricGrapherViewChartUI.groovy`, `HubMetricGrapherViewEditorHTML.groovy`, and `HubMetricGrapherViewEditorInit.groovy`.
+2. In **Developer Tools -> Apps Code**, click **New App**, import or paste `Hub_Metric_Grapher.groovy`, click **Save**, then click **OAuth** -> **Enable OAuth in App** -> **Update**.
+3. Click **New App** again, import or paste `Hub_Metric_Grapher_Graph.groovy`, click **Save**, then click **OAuth** -> **Enable OAuth in App** -> **Update**.
+4. Go to **Apps** -> **Add User App** -> **Hub Metric Grapher**.
 
 ---
 

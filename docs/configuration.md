@@ -1,16 +1,16 @@
 [← Back to Overview](../README.md) · [Main Dashboard](main-page.md) · [Child Graphs & Dashboard Embedding](child-graphs.md) · **Configuration & Collection Settings**
 
-# Configuration & Collection Settings — Hub Metric Graphing
+# Configuration & Collection Settings — Hub Metric Grapher
 
 Open **Configuration & Collection Settings** by clicking **Configure** on the first KPI card or the **gear icon** in the top action bar of the [Main Dashboard](main-page.md). From here you control background 1-minute sampling, archive retention, which of the 12 hub health metrics are recorded, child Graph accordion behavior, OAuth token security, and diagnostic logging.
 
-![Hub Metric Graphing Collection Settings](images/configuration.png)
+![Hub Metric Grapher Collection Settings](images/configuration.png)
 
 ---
 
 ## Navigation & Live Summary Badges
 
-- **UI2 Blue Back Arrow (`← Back to Hub Metric Graphing`)**: Located in the Hubitat app header next to the page title, returning you to the [Main Dashboard](main-page.md) in a single click. Click **Done** at the bottom of the page whenever you want to save configuration edits.
+- **UI2 Blue Back Arrow (`← Back to Hub Metric Grapher`)**: Located in the Hubitat app header next to the page title, returning you to the [Main Dashboard](main-page.md) in a single click. Click **Done** at the bottom of the page whenever you want to save configuration edits.
 - **5 Collapsible Accordions with Live `.rc-meta-pill` Badges**: Every configuration card displays a live summary pill on the right side of its header that updates immediately as you toggle switches, change retention days, or enable/disable metrics—letting you verify all settings at a glance even when sections are collapsed.
 
 ---
@@ -78,7 +78,7 @@ The **Metrics to Collect** section provides a clean Hubitat UI2 tile grid listin
 **Live Summary Badge:** `Info & Warnings` *(or `Info + Debug (30m)`)*
 
 - **Enable Debug Logging** *(Default: `Disabled`)*:
-  - Enables detailed diagnostic logging in Hubitat **Logs** (`[Hub Metric Graphing #<appId>]`) with automatic redaction of OAuth tokens and editor keys.
+  - Enables detailed diagnostic logging in Hubitat **Logs** (`[Hub Metric Grapher #<appId>]`) with automatic redaction of OAuth tokens and editor keys.
   - Automatically turns **off after 30 minutes** to keep hub logs clean.
 
 ---

@@ -1,37 +1,37 @@
 {
-  "packageName": "Hub Metric Graphing",
+  "packageName": "Hub Metric Grapher",
   "author": "Rasmus Christiansen",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "minimumHEVersion": "2.4.0",
-  "dateReleased": "2026-12-17",
-  "licenseFile": "https://raw.githubusercontent.com/rcconsult-hubitat/Hub_Metric_Graphing/main/LICENSE",
-  "documentationLink": "https://github.com/rcconsult-hubitat/Hub_Metric_Graphing#readme",
-  "communityLink": "https://community.hubitat.com/t/release-hub-metric-graphing-modern-ui2-zero-driver-hub-memory-cpu-db-system-event-charts/168333",
-  "releaseNotes": "v1.4.1: Faster multi-week/month Child Graph rendering via direct columnar downsampling and parallel batch prefetching, live Configuration & Graph accordion summary pills, unified UI2 blue back navigation, and multi-page user guides with screenshots.",
+  "dateReleased": "2026-12-27",
+  "licenseFile": "https://raw.githubusercontent.com/rcconsult-hubitat/Hub_Metric_Grapher/main/LICENSE",
+  "documentationLink": "https://github.com/rcconsult-hubitat/Hub_Metric_Grapher#readme",
+  "communityLink": "https://community.hubitat.com/t/release-hub-metric-grapher-modern-ui2-zero-driver-hub-memory-cpu-db-system-event-charts/168333",
+  "releaseNotes": "v1.4.2: Renamed to Hub Metric Grapher (aligning naming across the Hub *er suite) while preserving all existing HPM UUIDs, OAuth tokens, Child Graphs, and rc_hub_metrics_* File Manager archives seamlessly—plus Hub Footprint, Memory & Storage and Troubleshooting, Upgrades & Data Preservation guides.",
   "bundles": [
     {
       "id": "2b3c4d5e-2000-4b6c-9d0e-1f2a3b4c5d00",
-      "name": "Hub Metric Graphing Libraries",
+      "name": "Hub Metric Grapher Libraries",
       "namespace": "rcHubMetricGraph",
-      "location": "https://raw.githubusercontent.com/rcconsult-hubitat/Hub_Metric_Graphing/main/Hub_Metric_Graphing_Libraries.zip",
+      "location": "https://raw.githubusercontent.com/rcconsult-hubitat/Hub_Metric_Grapher/main/Hub_Metric_Grapher_Libraries.zip",
       "required": true
     }
   ],
   "apps": [
     {
       "id": "f5c6a7b8-1d2e-4354-8e6f-7a8b9c0d1e05",
-      "name": "Hub Metric Graphing",
+      "name": "Hub Metric Grapher",
       "namespace": "rcHubMetricGraph",
-      "location": "https://raw.githubusercontent.com/rcconsult-hubitat/Hub_Metric_Graphing/main/Hub_Metric_Graphing.groovy",
+      "location": "https://raw.githubusercontent.com/rcconsult-hubitat/Hub_Metric_Grapher/main/Hub_Metric_Grapher.groovy",
       "required": true,
       "oauth": true,
       "primary": true
     },
     {
       "id": "a6d7b8c9-2e3f-4465-9f7a-8b9c0d1e2f06",
-      "name": "Hub Metric Graphing Graph",
+      "name": "Hub Metric Grapher Graph",
       "namespace": "rcHubMetricGraph",
-      "location": "https://raw.githubusercontent.com/rcconsult-hubitat/Hub_Metric_Graphing/main/Hub_Metric_Graphing_Graph.groovy",
+      "location": "https://raw.githubusercontent.com/rcconsult-hubitat/Hub_Metric_Grapher/main/Hub_Metric_Grapher_Graph.groovy",
       "required": true,
       "oauth": true,
       "primary": false

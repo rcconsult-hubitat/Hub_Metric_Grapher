@@ -18,7 +18,7 @@ Explore detailed visual walkthroughs of every page, setting, event annotation, a
 
 ---
 
-## What User Needs It Solves
+## Key Features
 
 1. **Catching Hub Slowdowns & Memory Leaks Before Crashes**
    Hubitat shows instantaneous hub diagnostics (free OS memory, JVM heap, CPU load), but provides no built-in historical charts. Gradual Free OS memory decay, JVM heap pressure, H2 database growth, or thermal spikes often go unnoticed until automations lag or the hub becomes unresponsive.

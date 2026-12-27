@@ -1,4 +1,4 @@
-[← Back to Overview](../README.md) · **Main Dashboard** · [Collection Settings](configuration.md) · [Child Graphs & Dashboard Embedding](child-graphs.md)
+[← Back to Overview](../README.md) · **Main Dashboard** · [Child Graphs & Dashboard Embedding](child-graphs.md) · [Configuration & Collection Settings](configuration.md)
 
 # Main Dashboard — Hub Metric Graphing
 
@@ -14,7 +14,7 @@ Three rounded action buttons in the upper-right corner provide one-click access 
 
 - **Overview & Quick Guide (`?`)**: Opens an interactive walkthrough popover summarizing how to toggle metric collection, build custom Graphs, inspect live hub diagnostics, and backfill or export historical data (press `Esc` or click outside to dismiss).
 - **Open Hubitat File Manager**: Opens Hubitat's **File Manager** (`/hub/fileManager`) in a new browser tab so you can inspect `rc_hub_metrics_YYYY-MM-DD.json` and `.json.gz` daily archives directly.
-- **Metric Collection Settings (Gear Icon)**: Opens [Collection Settings](configuration.md) where you choose which of the 12 hub metrics to record, set your retention period, rotate OAuth tokens, or enable 30-minute debug logging.
+- **Metric Collection Settings (Gear Icon)**: Opens [Configuration & Collection Settings](configuration.md) where you choose which of the 12 hub metrics to record, set your retention period, rotate OAuth tokens, or enable 30-minute debug logging.
 
 > **Paused Collection Banner**: Whenever metric collection is paused, a clear status banner appears above the KPI cards reminding you that background polling is off while all stored history remains viewable.
 
@@ -27,7 +27,7 @@ Three KPI cards and a live status bar summarize hub monitoring health and local 
 1. **Metrics Tracked / Collection Paused**
    - Displays how many of the 12 hub health and network metrics are actively enabled for 1-minute sampling.
    - **One-Click Pause / Resume (Gauge Icon)**: Click the circular **gauge icon** on the left side of the card to pause or resume background 1-minute polling and event capture immediately—without opening settings or touching stored archives. Green indicates active collection; red indicates paused collection.
-   - **Configure Button**: Opens [Collection Settings](configuration.md) directly from the card.
+   - **Configure Button**: Opens [Configuration & Collection Settings](configuration.md) directly from the card.
 2. **Graphs**
    - Shows the number of saved **Hub Metric Graphing Graph** child apps configured for previews, interactive fullscreen views, and dashboard SVG tiles.
 3. **Days Recorded**
@@ -88,4 +88,4 @@ Expand the **File Management** accordion to export, import, backfill hub event m
 
 ---
 
-[← Back to Overview](../README.md) · **Main Dashboard** · [Collection Settings →](configuration.md) · [Child Graphs & Dashboard Embedding →](child-graphs.md)
+[← Back to Overview](../README.md) · **Main Dashboard** · [Child Graphs & Dashboard Embedding](child-graphs.md) · [Configuration & Collection Settings](configuration.md)

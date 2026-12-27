@@ -1,14 +1,14 @@
-[← Back to Overview](../README.md) · [Main Dashboard](main-page.md) · **Collection Settings** · [Child Graphs & Dashboard Embedding](child-graphs.md)
+[← Back to Overview](../README.md) · [Main Dashboard](main-page.md) · [Child Graphs & Dashboard Embedding](child-graphs.md) · **Configuration & Collection Settings**
 
-# Collection Settings — Hub Metric Graphing
+# Configuration & Collection Settings — Hub Metric Graphing
 
-Open **Collection Settings** by clicking **Configure** on the first KPI card or the **gear icon** in the top action bar of the [Main Dashboard](main-page.md). From here you control background 1-minute sampling, archive retention, which of the 12 hub health metrics are recorded, child Graph accordion behavior, OAuth token security, and diagnostic logging.
+Open **Configuration & Collection Settings** by clicking **Configure** on the first KPI card or the **gear icon** in the top action bar of the [Main Dashboard](main-page.md). From here you control background 1-minute sampling, archive retention, which of the 12 hub health metrics are recorded, child Graph accordion behavior, OAuth token security, and diagnostic logging.
 
 ![Hub Metric Graphing Collection Settings](images/configuration.png)
 
 ---
 
-## Navigation & Live Summary Pills
+## Navigation & Live Summary Badges
 
 - **UI2 Blue Back Arrow (`← Back to Hub Metric Graphing`)**: Located in the Hubitat app header next to the page title, returning you to the [Main Dashboard](main-page.md) in a single click. Click **Done** at the bottom of the page whenever you want to save configuration edits.
 - **5 Collapsible Accordions with Live `.rc-meta-pill` Badges**: Every configuration card displays a live summary pill on the right side of its header that updates immediately as you toggle switches, change retention days, or enable/disable metrics—letting you verify all settings at a glance even when sections are collapsed.
@@ -83,4 +83,4 @@ The **Metrics to Collect** section provides a clean Hubitat UI2 tile grid listin
 
 ---
 
-[← Back to Overview](../README.md) · [← Main Dashboard](main-page.md) · **Collection Settings** · [Child Graphs & Dashboard Embedding →](child-graphs.md)
+[← Back to Overview](../README.md) · [Main Dashboard](main-page.md) · [Child Graphs & Dashboard Embedding](child-graphs.md) · **Configuration & Collection Settings**

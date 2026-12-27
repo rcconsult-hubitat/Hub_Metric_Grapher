@@ -8,13 +8,11 @@
 
 ## Documentation & Page Guides
 
-Explore detailed visual walkthroughs of every page, setting, event annotation, and dashboard URL parameter:
-
 | Guide | What It Covers |
 | :--- | :--- |
 | **[Main Dashboard](docs/main-page.md)** | Top action bar (`?` Quick Guide, File Manager shortcut, Configure gear), 3 KPI cards with one-click gauge pause/resume toggle and weekly `KB` storage estimate, Graph Management (default `All metrics` + custom Graphs), A–Z sortable Live Values table, and File Management (JSON/CSV export & import with `°F → °C` normalization, `Import Events Retroactively`, and storage reset). |
-| **[Collection Settings](docs/configuration.md)** | UI2 back-arrow navigation and 5 collapsible accordions with live summary pills: Collection & Retention (up to `3,650` days), 12-metric UI2 picker (`5 min. CPU Average` through `Total Java`), Graph accordion memory, OAuth token rotation, and 30-minute auto-off debug logging. |
 | **[Child Graphs & Dashboard Embedding](docs/child-graphs.md)** | Child Graph editor & 6 live-pill accordions, all 12 General Settings, `⠿` drag-to-reorder in list or directly inside Preview, categorized Event Annotations (Backups, Hub Modes, Network, Radios, System), synchronized crosshairs, zoom/pan, and full Shortlink vs. URL-parameter reference (`annotation`, `annVis`, `annColors`, `annLabels`). |
+| **[Configuration & Collection Settings](docs/configuration.md)** | UI2 back-arrow navigation and 5 collapsible accordions with live summary pills: Collection & Retention (up to `3,650` days), 12-metric UI2 picker (`5 min. CPU Average` through `Total Java`), Graph accordion memory, OAuth token rotation, and 30-minute auto-off debug logging. |
 
 ---
 
@@ -31,18 +29,18 @@ Explore detailed visual walkthroughs of every page, setting, event annotation, a
 
 ---
 
-## Tracked Hub Metrics (12 Built-In Telemetry Streams)
+## Tracked Hub Metrics & Event Annotations
 
-All 12 hub health and LAN quality metrics are enabled by default and can be toggled individually in **[Collection Settings](docs/configuration.md)**:
+### Tracked Hub Metrics (12 Built-In Telemetry Streams)
+
+All 12 hub health and LAN quality metrics are enabled by default and can be toggled individually in **[Configuration & Collection Settings](docs/configuration.md)**:
 
 - **Compute, Thermal & Uptime**: `5 min. CPU Average (%)`, `Hub Temperature (°C / °F)`, and `Hub Uptime (Seconds)`
 - **OS & JVM Memory**: `Free OS (MB)`, `Free Java (MB)`, `Total Java (MB)`, and `Direct Java (MB)`
 - **Database & Flash Storage**: `Database Size (MB)` and `Local Storage Utilization (MB)`
 - **LAN Gateway Network Quality**: `Gateway Ping Latency (ms)`, `Gateway Ping Jitter (ms)`, and `Gateway Packet Loss (%)`
 
----
-
-## Automatic System Event Annotations
+### Automatic System Event Annotations
 
 The parent app subscribes to hub location events and monitors internal hub/radio state changes, embedding timestamped event markers directly into the metric stream (customizable per Graph across **5 alphabetical categories** in **[Child Graphs](docs/child-graphs.md#c-event-annotations-5-alphabetical-categories)**):
 
@@ -82,7 +80,7 @@ The parent app subscribes to hub location events and monitors internal hub/radio
    https://raw.githubusercontent.com/rcconsult-hubitat/Hub_Metric_Graphing/main/packageManifest.json
    ```
 3. Follow the prompts. HPM will install the **6 required libraries** plus both **Hub Metric Graphing** and **Hub Metric Graphing Graph**, and enable **OAuth** on both apps automatically.
-4. Go to **Apps** -> **Add User App** -> **Hub Metric Graphing** (installs immediately on open and creates a ready-to-use **All metrics** Graph), then explore **[Main Dashboard](docs/main-page.md)**, **[Collection Settings](docs/configuration.md)**, and **[Child Graphs](docs/child-graphs.md)**.
+4. Go to **Apps** -> **Add User App** -> **Hub Metric Graphing** (installs immediately on open and creates a ready-to-use **All metrics** Graph), then explore **[Main Dashboard](docs/main-page.md)**, **[Child Graphs](docs/child-graphs.md)**, and **[Configuration & Collection Settings](docs/configuration.md)**.
 
 ### Manual Installation
 1. In Hubitat **Developer Tools -> Libraries Code**, click **New Library** and save all **6 required libraries** first: `HubMetricGraphingDashboardUI.groovy`, `HubMetricGraphingPageUI.groovy`, `HubMetricGraphingStorage.groovy`, `HubMetricGraphingViewChartUI.groovy`, `HubMetricGraphingViewEditorHTML.groovy`, and `HubMetricGraphingViewEditorInit.groovy`.
@@ -92,9 +90,25 @@ The parent app subscribes to hub location events and monitors internal hub/radio
 
 ---
 
+## Configuration Reference
+
+See **[Configuration & Collection Settings](docs/configuration.md)** for full details on each collapsible section and live summary badge:
+
+| Section | Setting | Default | Description |
+| :--- | :--- | :--- | :--- |
+| **1. Collection and Retention** | `Enable Data Collection` | `Enabled` | Master switch for background 1-minute hub diagnostic sampling and system/radio/mode event capture. |
+| **1. Collection and Retention** | `Poll Interval` | `1 Minute` *(fixed)* | Fixed 1-minute resolution (~10 KB/day compressed), buffered in RAM and flushed to flash storage every 5 minutes. |
+| **1. Collection and Retention** | `Data Retention (Days)` | `365` | Days (`1`–`3,650`, up to 10 years) of compressed `.json.gz` daily metric archives kept before nightly `00:02` cleanup. |
+| **2. Metrics to Collect** | `12-Metric UI2 Picker` | All 12 `Enabled` | Toggle recording across all 12 alphabetical hub health, memory, storage, and LAN gateway ping metrics (skips ICMP ping when all 3 gateway metrics are off). |
+| **3. Graphs** | `Remember Expanded/Collapsed Accordions` | `Enabled` | Remembers which settings accordions were left expanded or collapsed per child Graph (when off, opens with `Preview` only). |
+| **4. Security & OAuth Token** | `Regenerate OAuth Token` | — | Revokes and rotates fresh OAuth `access_token`s and internal `editor_key`s across both the parent app and all child Graphs. |
+| **5. Logging** | `Enable Debug Logging` | `Disabled` | Enables verbose diagnostic trace logging (with automatic credential redaction) that automatically turns off after 30 minutes. |
+
+---
+
 ## Repository Policy
 
-This repository serves as an automated release mirror for **Hubitat Package Manager (HPM)** and is maintained directly from the author's local workspace. External Pull Requests and GitHub Issues are disabled.
+This repository is a read-only release mirror maintained from the author's local workspace for **Hubitat Package Manager (HPM)** distribution. External Pull Requests and GitHub Issues are disabled.
 
 ## License
 

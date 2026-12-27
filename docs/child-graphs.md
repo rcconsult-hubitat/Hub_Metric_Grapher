@@ -1,4 +1,4 @@
-[← Back to Overview](../README.md) · [Main Dashboard](main-page.md) · [Collection Settings](configuration.md) · **Child Graphs & Dashboard Embedding**
+[← Back to Overview](../README.md) · [Main Dashboard](main-page.md) · **Child Graphs & Dashboard Embedding** · [Configuration & Collection Settings](configuration.md)
 
 # Child Graphs & Dashboard Embedding — Hub Metric Graphing
 
@@ -8,7 +8,7 @@ Every **Hub Metric Graphing Graph** (including the default **`All metrics`** Gra
 
 ---
 
-## Navigation & 6 Live-Pill Accordions
+## Navigation & Live Summary Badges
 
 - **UI2 Blue Back Arrow (`← Back to Hub Metric Graphing`)**: Located in the Hubitat app header next to the Graph title, returning you to the [Main Dashboard](main-page.md) in a single click.
 - **6 Collapsible Accordions with Live `.rc-meta-pill` Badges**: All three top-level sections (**Graph Settings**, **Preview**, and **Fullscreen and SVG Image URLs**) plus all three nested sub-accordions inside **Graph Settings** (**General Settings**, **Visible Graphs and Display Order**, and **Event Annotations**) show real-time summary pills:
@@ -137,4 +137,4 @@ http://hubitat.local/apps/api/<childId>/fullscreen?metrics=freeOs,cpuAvg,gateway
 
 ---
 
-[← Back to Overview](../README.md) · [← Main Dashboard](main-page.md) · [← Collection Settings](configuration.md) · **Child Graphs & Dashboard Embedding**
+[← Back to Overview](../README.md) · [Main Dashboard](main-page.md) · **Child Graphs & Dashboard Embedding** · [Configuration & Collection Settings](configuration.md)

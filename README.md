@@ -71,6 +71,17 @@ The parent app subscribes to hub location events and monitors internal hub/radio
 
 ---
 
+## Hub Footprint, Memory & Storage
+
+| Resource | Footprint & Bounds |
+| :--- | :--- |
+| **Code & HPM Bundle Size** | `2` Apps (Parent + Child Graph) + `6` `#include` Libraries — **`594 KB`** Groovy source (`10,647` lines; **`~106 KB`** compressed HPM library `.zip`) |
+| **File Manager Disk Storage** | **`~8–12 KB/day` (`~50–80 KB/week`, `~3–4 MB/year`)** collecting all `12` hub metrics at full `1`-minute resolution in daily GZIP Columnar Delta v2 archives (`rc_hub_metrics_YYYY-MM-DD.json.gz`; today's live append file compresses nightly at `00:02`), with `365`-day default retention (`1–3,650` days) and a `20 MB` GZIP safety cap |
+| **App `state` & Steady-State RAM** | **`~6–15 KB`** Parent `state` + **`~3–6 KB`** per Child Graph `state` (`0` virtual drivers required; zero time-series points in Hubitat's app database). *Platform compile note:* HPM install/update expands committed JVM memory (`freeOSMemory`) by `~18–28 MB` during `groovyc` compilation |
+| **Background CPU & Flash Wear** | Non-blocking `asynchttpGet` diagnostic reads + **`5-minute` RAM write batching** (up to `288` flash writes/day instead of `1,440`) |
+
+---
+
 ## Installation
 
 ### Via Hubitat Package Manager (Recommended)
@@ -103,6 +114,14 @@ See **[Configuration & Collection Settings](docs/configuration.md)** for full de
 | **3. Graphs** | `Remember Expanded/Collapsed Accordions` | `Enabled` | Remembers which settings accordions were left expanded or collapsed per child Graph (when off, opens with `Preview` only). |
 | **4. Security & OAuth Token** | `Regenerate OAuth Token` | — | Revokes and rotates fresh OAuth `access_token`s and internal `editor_key`s across both the parent app and all child Graphs. |
 | **5. Logging** | `Enable Debug Logging` | `Disabled` | Enables verbose diagnostic trace logging (with automatic credential redaction) that automatically turns off after 30 minutes. |
+
+---
+
+## Troubleshooting, Upgrades & Data Preservation
+
+- **In-Place HPM Upgrades**: Updating via Hubitat Package Manager preserves all Child Metric Graphs, collection intervals, annotation preferences, OAuth dashboard shortlinks, and daily File Manager archives automatically. See [CHANGELOG.md](CHANGELOG.md) for release history.
+- **Uninstallation & Data Preservation**: Removing the app tears down Child Graphs, unschedules polling/flush jobs, unsubscribes system events, and clears static caches and `state` while **intentionally leaving `rc_hub_metrics_*.json` / `.json.gz` archives intact in Hubitat File Manager** so historical hub telemetry is never lost (delete manually in **Settings → File Manager** only if you want to remove old archives).
+- **Event Annotations & Hub Login Security / TLS**: System/mode/backup/radio event annotations are captured live from the moment collection is enabled (non-retroactive prior to first install). Standalone `/fullscreen` and `/svg` endpoints work seamlessly over both `http://` and `https://` and with Hub Login Security enabled or disabled.
 
 ---
 

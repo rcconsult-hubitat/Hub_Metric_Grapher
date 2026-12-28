@@ -70,6 +70,8 @@ Vertical event markers are overlaid directly onto your metric timelines so you c
 | **Radios** | `matter_on`, `matter_off`, `zigbee_on`, `zigbee_off`, `zwave_on`, `zwave_off` | `matter = on/off`, `zigbee = on/off`, `zwave = on/off` |
 | **System** | `update`, `reboot` | `firmware update` *(includes firmware version when recorded)*, `reboot` |
 
+- **Smart 2-Tier Event Clustering**: When multiple hub events occur close together on longer time ranges, overlapping markers automatically group into clean 2-tier summary badges (such as `local backup (×4)` for repeated events or `5 events` for mixed clusters, clamped inside the chart borders so labels never clip).
+
 ---
 
 ## 2. Preview & Standalone Fullscreen View

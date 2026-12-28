@@ -4,7 +4,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.regex.Pattern
 
 @Field static ConcurrentHashMap<String, String> CHILD_STATIC_CACHE = new ConcurrentHashMap<String, String>()
-@Field static final String CHILD_STATIC_VERSION = "v64"
+@Field static final String CHILD_STATIC_VERSION = "v67"
 @Field static final Pattern LIB_MARKER_PATTERN = ~/ \/\/ library marker [A-Za-z0-9_.:-]+, line \d+/
 @Field static final Pattern LINE_EDGE_WS_PATTERN = ~/(?m)^[ \t]+|[ \t]+$/
 @Field static final Pattern BLANK_LINES_PATTERN = ~/\r?\n(?:\r?\n)+/
@@ -22,7 +22,7 @@ definition(
     parent: "rcHubMetricGraph:Hub Metric Grapher",
     description: "Child Graph sub-app for configuring, previewing, and rendering interactive Fullscreen and multi-graph SVG views for Hub Metric Grapher.",
     category: "Utility",
-    version: "1.4.2",
+    version: "1.4.3",
     iconUrl: "",
     iconX2Url: "",
     installOnOpen: true,
@@ -88,8 +88,17 @@ String compactStaticAsset(String raw) {
     return s.trim()
 }
 
+String resolveParentStaticVersion() {
+    try {
+        String v = parent?.getParentStaticBundleVersion()
+        if (v) return v.toString()
+    } catch (Exception ignored) {}
+    return "v87"
+}
+
 String getCachedChildStaticString(String cacheKey, Closure<String> generator) {
-    String versionedKey = "${cacheKey}_${CHILD_STATIC_VERSION}"
+    String parentStaticVer = resolveParentStaticVersion()
+    String versionedKey = "${cacheKey}_${CHILD_STATIC_VERSION}_${parentStaticVer}"
     String cached = CHILD_STATIC_CACHE.get(versionedKey)
     if (cached != null) {
         return cached

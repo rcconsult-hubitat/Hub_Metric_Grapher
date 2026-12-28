@@ -135,7 +135,8 @@ String getDashboardChartJs(Boolean isStandalone = false) {
                                 key: annKey,
                                 label: displayTitle,
                                 color: chosenColor,
-                                epoch: Number(point.epoch)
+                                epoch: Number(point.epoch),
+                                time: String(point.time || '')
                             });
                         }
                     }
@@ -329,6 +330,9 @@ String getDashboardChartJs(Boolean isStandalone = false) {
         },
         buildAnnotations: function(renderedPoints, metricKey, preExtractedEvents, overrideWidth, overridePlotHeight) {
             var self = this;
+            self._lastAnnotationOverlaps = 0;
+            if (!self._eventsByIndexByMetric) self._eventsByIndexByMetric = {};
+            if (metricKey) self._eventsByIndexByMetric[metricKey] = {};
             if (self.currentAnnotation === 'false' || !renderedPoints || renderedPoints.length === 0) return {};
 
             var rawEvents = preExtractedEvents || self.extractRawEvents();
@@ -337,26 +341,26 @@ String getDashboardChartJs(Boolean isStandalone = false) {
             var canvas = metricKey ? document.getElementById('${canvasPrefix}' + metricKey) : null;
             var wrapNode = canvas ? canvas.parentElement : null;
             var existingCh = (metricKey && self.chartInstances) ? self.chartInstances[metricKey] : null;
-            var estWidth = overrideWidth || 700;
-            if (!overrideWidth) {
-                if (existingCh && existingCh.chartArea && (existingCh.chartArea.right - existingCh.chartArea.left) > 80) {
-                    estWidth = existingCh.chartArea.right - existingCh.chartArea.left;
-                } else if (wrapNode && wrapNode.clientWidth > 0) {
-                    estWidth = Math.max(180, wrapNode.clientWidth - 56);
-                } else {
-                    var container = document.getElementById('${renderTargetContainer}');
-                    if (container && container.clientWidth > 0) {
-                        var rawW = container.clientWidth;
-                        var colsCount = self.sanitizeCols ? self.sanitizeCols(self.layoutCols || self.currentLayout || '1') : (parseInt(self.layoutCols || self.currentLayout || '1', 10) || 1);
-                        if (colsCount > 1) {
-                            rawW = Math.floor(rawW / colsCount) - 16;""" + "\n" + """                        }
-                        estWidth = Math.max(180, rawW - 88);
-                    } else if (typeof window !== 'undefined' && window.innerWidth > 0) {
-                        estWidth = Math.max(180, window.innerWidth - 96);
-                    }
+            var estWidth = 700;
+            if (overrideWidth && overrideWidth > 0) {
+                estWidth = Math.max(48, overrideWidth);
+            } else if (existingCh && existingCh.chartArea && (existingCh.chartArea.right - existingCh.chartArea.left) > 40) {
+                estWidth = Math.max(48, existingCh.chartArea.right - existingCh.chartArea.left);
+            } else if (wrapNode && wrapNode.clientWidth > 0) {
+                estWidth = Math.max(80, wrapNode.clientWidth - 56);
+            } else {
+                var container = document.getElementById('${renderTargetContainer}');
+                if (container && container.clientWidth > 0) {
+                    var rawW = container.clientWidth;
+                    var colsCount = self.sanitizeCols ? self.sanitizeCols(self.layoutCols || self.currentLayout || '1') : (parseInt(self.layoutCols || self.currentLayout || '1', 10) || 1);
+                    if (colsCount > 1) {
+                        rawW = Math.floor(rawW / colsCount) - 16;""" + "\n" + """                    }
+                    estWidth = Math.max(80, rawW - 88);
+                } else if (typeof window !== 'undefined' && window.innerWidth > 0) {
+                    estWidth = Math.max(120, window.innerWidth - 96);
                 }
             }
-            estWidth = Math.max(180, estWidth);
+            self._lastAnnotationEstWidth = estWidth;
 
             var availPlotH = 200;
             if (overridePlotHeight && overridePlotHeight > 0) {
@@ -366,10 +370,11 @@ String getDashboardChartJs(Boolean isStandalone = false) {
             } else if (wrapNode && wrapNode.clientHeight > 0) {
                 availPlotH = Math.max(24, wrapNode.clientHeight - 56);
             }
-            var maxTiers = Math.max(1, Math.floor((availPlotH - 4) / 22));
+            var maxTiers = Math.min(2, Math.max(1, Math.floor((availPlotH - 12) / 24)));
 
             var totalPoints = Math.max(1, renderedPoints.length);
-            var pxPerUnit = estWidth / totalPoints;
+            var denom = Math.max(1, totalPoints - 1);
+            var pxPerUnit = estWidth / denom;
 
             if (!self._annMeasureCtx) {
                 self._annMeasureCtx = document.createElement('canvas').getContext('2d');
@@ -377,65 +382,252 @@ String getDashboardChartJs(Boolean isStandalone = false) {
             var measurer = self._annMeasureCtx;
             measurer.font = '600 11px Roboto, Helvetica, Arial, sans-serif';
 
-            var annotations = {};
-            var tierRightEdges = [];
+            var minBoundX = 4;
+            var maxBoundX = Math.max(minBoundX + 20, estWidth - 4);
+            var availSpan = maxBoundX - minBoundX;
+            var minGapPx = 8;
+
+            var computeClampedBox = function(xPos, labelText) {
+                var drawTxt = String(labelText || '');
+                var textW = measurer.measureText(drawTxt).width;
+                if (textW + 18 > availSpan && drawTxt.length > 3) {
+                    var maxTextW = Math.max(12, availSpan - 18);
+                    while (drawTxt.length > 2 && measurer.measureText(drawTxt + '..').width > maxTextW) {
+                        drawTxt = drawTxt.slice(0, -1);
+                    }
+                    drawTxt = drawTxt + '..';
+                    textW = measurer.measureText(drawTxt).width;
+                }
+                var badgeWidth = Math.min(availSpan, Math.ceil(textW + 18));
+                var rawLeft = xPos - (badgeWidth / 2);
+                var rawRight = xPos + (badgeWidth / 2);
+                var xAdjust = 0;
+                if (rawLeft < minBoundX) {
+                    xAdjust = minBoundX - rawLeft;
+                } else if (rawRight > maxBoundX) {
+                    xAdjust = maxBoundX - rawRight;
+                }
+                var clampedLeft = rawLeft + xAdjust;
+                var clampedRight = rawRight + xAdjust;
+                return {
+                    text: drawTxt,
+                    badgeWidth: badgeWidth,
+                    xAdjust: Math.round(xAdjust * 10) / 10,
+                    left: clampedLeft,
+                    right: clampedRight
+                };
+            };
+
+            var formatClusterLabel = function(evList) {
+                if (!evList || evList.length === 0) return '';
+                if (evList.length === 1) return evList[0].label;
+                var baseLbl = evList[0].label;
+                var sameAll = true;
+                for (var s = 1; s < evList.length; s++) {
+                    if (evList[s].label !== baseLbl) {
+                        sameAll = false;
+                        break;
+                    }
+                }
+                return sameAll ? (baseLbl + ' (\u00D7' + evList.length + ')') : (evList.length + ' events');
+            };
+
+            var boxesCollide = function(boxA, boxB, gap) {
+                var g = (gap !== undefined) ? gap : minGapPx;
+                return (boxA.left < boxB.right + g) && (boxB.left < boxA.right + g);
+            };
+
+            var tierFitsBox = function(tierClusters, candBox, skipCluster) {
+                for (var i = 0; i < tierClusters.length; i++) {
+                    var c = tierClusters[i];
+                    if (c === skipCluster) continue;
+                    if (boxesCollide(candBox, c.box, minGapPx)) return false;
+                }
+                return true;
+            };
+
+            var tiers = [];
+            for (var ti = 0; ti < maxTiers; ti++) tiers.push([]);
+            var eventRecords = [];
 
             rawEvents.forEach(function(item, idx) {
                 var closestIndex = self.findClosestRenderedIndex(renderedPoints, item.epoch);
                 var xPos = closestIndex * pxPerUnit;
-                var textWidth = measurer.measureText(item.label).width;
-                var badgeWidth = textWidth + 14;
-                var badgeLeftEdge = xPos - (badgeWidth / 2);
-                var badgeRightEdge = xPos + (badgeWidth / 2);
+                var ptTime = String(item.time || (renderedPoints[closestIndex] && renderedPoints[closestIndex].time) || '');
+                var evObj = {
+                    idx: idx,
+                    label: String(item.label || ''),
+                    color: item.color || '#6f42c1',
+                    epoch: item.epoch,
+                    time: ptTime,
+                    closestIndex: closestIndex,
+                    xPos: xPos
+                };
+                eventRecords.push(evObj);
 
+                var candBox = computeClampedBox(xPos, evObj.label);
                 var chosenTier = -1;
-                var limit = Math.min(tierRightEdges.length, maxTiers);
-                for (var t = 0; t < limit; t++) {
-                    if (badgeLeftEdge >= tierRightEdges[t] + 6) {
+                for (var t = 0; t < maxTiers; t++) {
+                    if (tierFitsBox(tiers[t], candBox, null)) {
                         chosenTier = t;
                         break;
                     }
                 }
-                if (chosenTier === -1) {
-                    if (tierRightEdges.length < maxTiers) {
-                        chosenTier = tierRightEdges.length;
-                    } else {
-                        var minEdge = Infinity;
-                        chosenTier = 0;
-                        for (var m = 0; m < maxTiers; m++) {
-                            if (tierRightEdges[m] < minEdge) {
-                                minEdge = tierRightEdges[m];
-                                chosenTier = m;
+
+                if (chosenTier !== -1) {
+                    tiers[chosenTier].push({
+                        tier: chosenTier,
+                        anchorIdx: idx,
+                        anchorIndex: closestIndex,
+                        anchorXPos: xPos,
+                        color: evObj.color,
+                        events: [evObj],
+                        label: evObj.label,
+                        box: candBox
+                    });
+                } else {
+                    var bestCluster = null;
+                    var bestDist = Infinity;
+                    for (var mt = 0; mt < maxTiers; mt++) {
+                        var tArr = tiers[mt];
+                        for (var mc = 0; mc < tArr.length; mc++) {
+                            var cl = tArr[mc];
+                            if (boxesCollide(candBox, cl.box, minGapPx)) {
+                                var dist = Math.abs(xPos - cl.anchorXPos);
+                                if (dist < bestDist) {
+                                    bestDist = dist;
+                                    bestCluster = cl;
+                                }
+                            }
+                        }
+                    }
+                    if (!bestCluster) {
+                        for (var ft = 0; ft < maxTiers; ft++) {
+                            for (var fc = 0; fc < tiers[ft].length; fc++) {
+                                var fcl = tiers[ft][fc];
+                                var fDist = Math.abs(xPos - fcl.anchorXPos);
+                                if (fDist < bestDist) {
+                                    bestDist = fDist;
+                                    bestCluster = fcl;
+                                }
+                            }
+                        }
+                    }
+                    if (bestCluster) {
+                        bestCluster.events.push(evObj);
+                        bestCluster.label = formatClusterLabel(bestCluster.events);
+                        bestCluster.box = computeClampedBox(bestCluster.anchorXPos, bestCluster.label);
+
+                        var resolving = true;
+                        while (resolving) {
+                            resolving = false;
+                            var curTierArr = tiers[bestCluster.tier];
+                            var hitIdx = -1;
+                            for (var hc = 0; hc < curTierArr.length; hc++) {
+                                var otherCl = curTierArr[hc];
+                                if (otherCl === bestCluster) continue;
+                                if (boxesCollide(bestCluster.box, otherCl.box, minGapPx)) {
+                                    hitIdx = hc;
+                                    break;
+                                }
+                            }
+                            if (hitIdx !== -1) {
+                                var movedTier = -1;
+                                for (var altT = 0; altT < maxTiers; altT++) {
+                                    if (altT === bestCluster.tier) continue;
+                                    if (tierFitsBox(tiers[altT], bestCluster.box, null)) {
+                                        movedTier = altT;
+                                        break;
+                                    }
+                                }
+                                if (movedTier !== -1) {
+                                    var rmPos = curTierArr.indexOf(bestCluster);
+                                    if (rmPos !== -1) curTierArr.splice(rmPos, 1);
+                                    bestCluster.tier = movedTier;
+                                    tiers[movedTier].push(bestCluster);
+                                } else {
+                                    var neighborCl = curTierArr[hitIdx];
+                                    curTierArr.splice(hitIdx, 1);
+                                    for (var ne = 0; ne < neighborCl.events.length; ne++) {
+                                        bestCluster.events.push(neighborCl.events[ne]);
+                                    }
+                                    bestCluster.events.sort(function(a, b) { return a.epoch - b.epoch; });
+                                    bestCluster.label = formatClusterLabel(bestCluster.events);
+                                    bestCluster.box = computeClampedBox(bestCluster.anchorXPos, bestCluster.label);
+                                    resolving = true;
+                                }
                             }
                         }
                     }
                 }
-
-                tierRightEdges[chosenTier] = badgeRightEdge;
-
-                annotations['evt_' + idx] = {
-                    type: 'line',
-                    scaleID: 'x',
-                    value: closestIndex,
-                    borderColor: item.color || '#6f42c1',
-                    borderWidth: 2,
-                    borderDash: [4, 4],
-                    label: {
-                        display: true,
-                        content: item.label,
-                        position: 'end',
-                        yAdjust: -6 - (chosenTier * 22),
-                        backgroundColor: 'rgba(52, 64, 84, 0.88)',
-                        color: '#ffffff',
-                        font: { family: 'Roboto, Helvetica, Arial, sans-serif', size: 11, weight: '600' },
-                        padding: 4
-                    }
-                };
             });
 
+            var clusterByAnchorIdx = {};
+            var overlapCount = 0;
+            for (var vt = 0; vt < maxTiers; vt++) {
+                var tClusters = tiers[vt];
+                for (var ca = 0; ca < tClusters.length; ca++) {
+                    clusterByAnchorIdx[tClusters[ca].anchorIdx] = tClusters[ca];
+                    for (var cb = ca + 1; cb < tClusters.length; cb++) {
+                        if (tClusters[ca].box.left < tClusters[cb].box.right && tClusters[cb].box.left < tClusters[ca].box.right) {
+                            overlapCount++;
+                        }
+                    }
+                }
+            }
+            self._lastAnnotationOverlaps = overlapCount;
+
+            var evByIndex = {};
+            var annotations = {};
+            for (var ri = 0; ri < eventRecords.length; ri++) {
+                var rec = eventRecords[ri];
+                if (!evByIndex[rec.closestIndex]) evByIndex[rec.closestIndex] = [];
+                evByIndex[rec.closestIndex].push({ label: rec.label, time: rec.time });
+
+                var activeCl = clusterByAnchorIdx[rec.idx];
+                if (activeCl) {
+                    if (activeCl.events.length > 1) {
+                        evByIndex[rec.closestIndex] = activeCl.events.map(function(ce) {
+                            return { label: ce.label, time: ce.time };
+                        });
+                    }
+                    annotations['evt_' + rec.idx] = {
+                        type: 'line',
+                        scaleID: 'x',
+                        value: rec.closestIndex,
+                        borderColor: rec.color,
+                        borderWidth: 2,
+                        borderDash: [4, 4],
+                        label: {
+                            display: true,
+                            content: activeCl.box.text,
+                            position: 'end',
+                            xAdjust: activeCl.box.xAdjust,
+                            yAdjust: -6 - (activeCl.tier * 24),
+                            backgroundColor: 'rgba(52, 64, 84, 0.88)',
+                            color: '#ffffff',
+                            font: { family: 'Roboto, Helvetica, Arial, sans-serif', size: 11, weight: '600' },
+                            padding: 4
+                        }
+                    };
+                } else {
+                    annotations['evt_' + rec.idx] = {
+                        type: 'line',
+                        scaleID: 'x',
+                        value: rec.closestIndex,
+                        borderColor: rec.color,
+                        borderWidth: 2,
+                        borderDash: [4, 4],
+                        label: {
+                            display: false
+                        }
+                    };
+                }
+            }
+            if (metricKey) self._eventsByIndexByMetric[metricKey] = evByIndex;
+
             return annotations;
-        },
-        resetChartZoom: function(metricKey, e) {
+        },""" + "\n" + """        resetChartZoom: function(metricKey, e) {
             if (e) {
                 if (typeof e.preventDefault === 'function') e.preventDefault();
                 if (typeof e.stopPropagation === 'function') e.stopPropagation();
@@ -836,12 +1028,14 @@ String getDashboardChartJs(Boolean isStandalone = false) {
                         annotations: chartAnnotations
                     };
                     existingChart.options.plugins.zoom = zoomPluginConfig;
+                    existingChart._rcAnnotationOverlaps = self._lastAnnotationOverlaps || 0;
                     existingChart.update('none');
                 } else {
                     var canvas = document.getElementById('${canvasPrefix}' + k);
                     if (!canvas) return;
                     var initPlotH = Math.max(24, heightInfo.px - 56);
                     var chartAnnotations = self.buildAnnotations(finalRenderedPoints, k, rawEvents, undefined, initPlotH);
+                    var initEstW = self._lastAnnotationEstWidth || 700;
                     var ctx = canvas.getContext('2d');
                     var pluginsConfig = {
                         legend: { display: false },
@@ -856,6 +1050,19 @@ String getDashboardChartJs(Boolean isStandalone = false) {
                                     if (lbl) lbl += ': ';
                                     if (context.parsed.y !== null) lbl += self.formatNumber(context.parsed.y);
                                     return lbl;
+                                },
+                                afterBody: function(items) {
+                                    if (!items || !items.length || self.currentAnnotation === 'false') return [];
+                                    var dIdx = items[0].dataIndex;
+                                    var evMap = self._eventsByIndexByMetric && self._eventsByIndexByMetric[k];
+                                    var evList = evMap ? evMap[dIdx] : null;
+                                    if (!evList || !evList.length) return [];
+                                    var out = [];
+                                    for (var ei = 0; ei < evList.length; ei++) {
+                                        var evIt = evList[ei];
+                                        out.push('Event: ' + evIt.label + (evIt.time ? (' (' + evIt.time + ')') : ''));
+                                    }
+                                    return out;
                                 }
                             }
                         }
@@ -913,12 +1120,20 @@ String getDashboardChartJs(Boolean isStandalone = false) {
                         }
                     });
                     newChart._lastSeriesSig = prep.sig;
+                    self.chartInstances[k] = newChart;
+                    if (newChart.chartArea) {
+                        var actualPlotW = newChart.chartArea.right - newChart.chartArea.left;
+                        var actualPlotH = Math.max(24, newChart.chartArea.bottom - newChart.chartArea.top);
+                        if (actualPlotW > 40 && Math.abs(actualPlotW - initEstW) > 2) {
+                            newChart.options.plugins.annotation.annotations = self.buildAnnotations(finalRenderedPoints, k, rawEvents, actualPlotW, actualPlotH);
+                            newChart.update('none');
+                        }
+                    }
+                    newChart._rcAnnotationOverlaps = self._lastAnnotationOverlaps || 0;
 
                     canvas.addEventListener('mouseleave', function() {
                         self.clearSyncScrub(null);
                     });
-
-                    self.chartInstances[k] = newChart;
                 }
             };
 
@@ -1097,7 +1312,7 @@ String generateStandaloneHtml(Map savedConfigMap = null) {
         collectionDisabled: collectionDisabled
     ])
 
-    String parentStaticVer = (boot.staticVersion ?: "v84").toString()
+    String parentStaticVer = (boot.staticVersion ?: "v87").toString()
     String modeSuffixEnc = URLEncoder.encode((boot.modeCacheSuffix ?: "").toString(), "UTF-8")
     String mountFn = "_rcMountMetricStandalone_${CHILD_STATIC_VERSION}"
     String relCssUrl = "/apps/api/${childIdStr}/api/asset?k=child_css&v=${CHILD_STATIC_VERSION}_${parentStaticVer}&access_token=${tokenEnc}"
@@ -1298,7 +1513,8 @@ String getChildSvgBundleJs() {
 
                             var yAxisConfig = self.computeYAxisConfig(k, allRawValues, gridColor, tickColor);
                             var isDense = plotValues.length > 150;
-                            var chartAnnotations = self.buildAnnotations(finalRenderedPoints, k, rawEvents, cardW - 30, Math.max(24, cardH - 70));
+                            var initSvgEstW = cardW - 30;
+                            var chartAnnotations = self.buildAnnotations(finalRenderedPoints, k, rawEvents, initSvgEstW, Math.max(24, cardH - 70));
 
                             var canvas = document.createElement('canvas');
                             canvas.width = cardW;
@@ -1370,6 +1586,16 @@ String getChildSvgBundleJs() {
                                 }
                             });
 
+                            if (chartInstance.chartArea) {
+                                var svgActualW = chartInstance.chartArea.right - chartInstance.chartArea.left;
+                                var svgActualH = Math.max(24, chartInstance.chartArea.bottom - chartInstance.chartArea.top);
+                                if (svgActualW > 40 && Math.abs(svgActualW - initSvgEstW) > 2) {
+                                    chartInstance.options.plugins.annotation.annotations = self.buildAnnotations(finalRenderedPoints, k, rawEvents, svgActualW, svgActualH);
+                                    chartInstance.update('none');
+                                }
+                            }
+                            chartInstance._rcAnnotationOverlaps = self._lastAnnotationOverlaps || 0;
+
                             var pngDataUrl = canvas.toDataURL('image/png');
                             chartInstance.destroy();
                             svgParts.push('<image x="' + xOffset + '" y="' + yOffset + '" width="' + cardW + '" height="' + cardH + '" href="' + pngDataUrl + '"/>');
@@ -1435,7 +1661,7 @@ String generateSvgHtml(Map savedConfigMap = null) {
         collectionDisabled: collectionDisabled
     ])
 
-    String parentStaticVer = (boot.staticVersion ?: "v84").toString()
+    String parentStaticVer = (boot.staticVersion ?: "v87").toString()
     String modeSuffixEnc = URLEncoder.encode((boot.modeCacheSuffix ?: "").toString(), "UTF-8")
     String mountFn = "_rcMountMetricSvg_${CHILD_STATIC_VERSION}"
     String relJsUrl = "/apps/api/${childIdStr}/api/asset?k=svg_js&v=${CHILD_STATIC_VERSION}_${parentStaticVer}&m=${modeSuffixEnc}&access_token=${tokenEnc}"

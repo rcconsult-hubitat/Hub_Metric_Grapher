@@ -120,7 +120,7 @@ String renderTopCollectionProxyCard(Map<String, String> metricOptions = [:], Lis
     String collBtnTitle = paused ? "Data collection disabled - click to enable" : "Data collection enabled - click to disable"
     String collTitle = paused ? "Collection paused" : "Metrics tracked"
 
-    return """<div class="reliability-center w-full"><div class="grid mb-2"><div class="col-12 md:col-4"><section id="dataCollectionProxyCard" class="surface-card border-1 surface-border border-round-lg p-3 h-full flex align-items-center gap-3"><button type="button" id="appEnableToggleBtn" class="flex align-items-center justify-content-center border-circle flex-shrink-0 w-3rem h-3rem rc-app-enable-btn ${collBtnStateCls}" data-enabled="${!paused}" title="${collBtnTitle}" aria-label="${collBtnTitle}"><i class="fa-regular fa-gauge-high text-xl"></i></button><div class="flex-1 min-w-0"><div class="text-2xl font-semibold">${metricCount}</div><div id="kpiCollectionStatusTitle" class="font-medium">${collTitle}</div><div class="text-sm text-600 mt-1">Polling every ${pollStr}</div></div><button type="button" id="openConfigPageBtn" class="p-button p-component reliability-action-button p-button-rounded px-3 white-space-nowrap flex-shrink-0"><span class="p-button-icon p-button-icon-left fa-regular fa-sliders-up"></span><span class="p-button-label">Configure</span></button></section></div><div class="col-12 md:col-4"><section class="surface-card border-1 surface-border border-round-lg p-3 h-full flex align-items-center gap-3"><span class="flex align-items-center justify-content-center border-circle flex-shrink-0 w-3rem h-3rem p-tag p-tag-warning" aria-hidden="true"><i class="fa-regular fa-chart-line text-xl"></i></span><div><div id="kpiSubAppCount" class="text-2xl font-semibold">${subAppCountStr}</div><div class="font-medium">Graphs</div><div class="text-sm text-600 mt-1">Configured graphs &amp; dashboard URLs</div></div></section></div><div class="col-12 md:col-4"><section class="surface-card border-1 surface-border border-round-lg p-3 h-full flex align-items-center gap-3"><span class="flex align-items-center justify-content-center border-circle flex-shrink-0 w-3rem h-3rem p-tag p-tag-info" aria-hidden="true"><i class="fa-regular fa-calendar-days text-xl"></i></span><div><div class="text-2xl font-semibold">${daysCount}</div><div class="font-medium">Days recorded</div><div class="text-sm text-600 mt-1">${filesCount} metric log file${filesCount == 1 ? '' : 's'} stored on hub</div></div></section></div></div><div class="flex flex-wrap align-items-center gap-2 text-sm text-600 mb-3" role="status"><span>${metricCount} metrics enabled</span><span aria-hidden="true">&middot;</span><span>Last read <span id="headerLastReadVal">${lastReadStr}</span></span><span aria-hidden="true">&middot;</span><span>Poll interval ${pollStr}</span><span aria-hidden="true">&middot;</span><span>Retention ${retStr} days; daily auto-compression enabled</span><span aria-hidden="true">&middot;</span><span>Average weekly storage consumption <span id="headerWeeklyStorageVal">${weeklyStorageStr}</span></span></div></div>"""
+    return """<div class="reliability-center w-full"><div class="grid mb-2"><div class="col-12 lg:col-4"><section id="dataCollectionProxyCard" class="surface-card border-1 surface-border border-round-lg p-3 h-full flex flex-wrap align-items-center gap-3"><button type="button" id="appEnableToggleBtn" class="flex align-items-center justify-content-center border-circle flex-shrink-0 w-3rem h-3rem rc-app-enable-btn ${collBtnStateCls}" data-enabled="${!paused}" title="${collBtnTitle}" aria-label="${collBtnTitle}"><i class="fa-regular fa-gauge-high text-xl"></i></button><div class="flex-1 min-w-0" style="min-width:8.5rem;"><div class="text-2xl font-semibold">${metricCount}</div><div id="kpiCollectionStatusTitle" class="font-medium">${collTitle}</div><div class="text-sm text-600 mt-1">Polling every ${pollStr}</div></div><button type="button" id="openConfigPageBtn" class="p-button p-component reliability-action-button p-button-rounded px-3 white-space-nowrap flex-shrink-0"><span class="p-button-icon p-button-icon-left fa-regular fa-sliders-up"></span><span class="p-button-label">Configure</span></button></section></div><div class="col-12 lg:col-4"><section class="surface-card border-1 surface-border border-round-lg p-3 h-full flex align-items-center gap-3"><span class="flex align-items-center justify-content-center border-circle flex-shrink-0 w-3rem h-3rem p-tag p-tag-warning" aria-hidden="true"><i class="fa-regular fa-chart-line text-xl"></i></span><div><div id="kpiSubAppCount" class="text-2xl font-semibold">${subAppCountStr}</div><div class="font-medium">Graphs</div><div class="text-sm text-600 mt-1">Configured graphs &amp; dashboard URLs</div></div></section></div><div class="col-12 lg:col-4"><section class="surface-card border-1 surface-border border-round-lg p-3 h-full flex align-items-center gap-3"><span class="flex align-items-center justify-content-center border-circle flex-shrink-0 w-3rem h-3rem p-tag p-tag-info" aria-hidden="true"><i class="fa-regular fa-calendar-days text-xl"></i></span><div><div class="text-2xl font-semibold">${daysCount}</div><div class="font-medium">Days recorded</div><div class="text-sm text-600 mt-1">${filesCount} metric log file${filesCount == 1 ? '' : 's'} stored on hub</div></div></section></div></div><div class="flex flex-wrap align-items-center gap-2 text-sm text-600 mb-3" role="status"><span>${metricCount} metrics enabled</span><span aria-hidden="true">&middot;</span><span>Last read <span id="headerLastReadVal">${lastReadStr}</span></span><span aria-hidden="true">&middot;</span><span>Poll interval ${pollStr}</span><span aria-hidden="true">&middot;</span><span>Retention ${retStr} days; daily auto-compression enabled</span><span aria-hidden="true">&middot;</span><span>Average weekly storage consumption <span id="headerWeeklyStorageVal">${weeklyStorageStr}</span></span></div></div>"""
 }
 
 Map configPage(Map params = null) {
@@ -205,14 +205,14 @@ String getConfigPageCssBlock() {
         .mdl-cell:empty, .mdl-card:empty { display: none !important; margin: 0 !important; padding: 0 !important; height: 0 !important; border: none !important; }
         .rc-header-section-wrapper, .mdl-card:has(.rc-config-section-card), .mdl-card:has(.rc-header-card), .rc-cfg-accordion-body .mdl-card, .form-horizontal { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-height: unset !important; height: auto !important; width: 100% !important; max-width: 100% !important; display: block !important; box-sizing: border-box !important; overflow: visible !important; }
         .rc-config-section-card { padding: 0 !important; margin: 0 0 1rem 0 !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; overflow: visible !important; display: block !important; background: var(--bg-primary) !important; font-family: var(--font-family, Roboto, Helvetica, Arial, sans-serif) !important; font-size: 1rem !important; color: var(--text-primary) !important; }
-        details.rc-config-section-card > summary { padding: 1.25rem !important; font-family: var(--font-family, Roboto, Helvetica, Arial, sans-serif) !important; font-size: 1.25rem !important; font-weight: 700 !important; color: var(--text-color, var(--text-primary)) !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 0.75rem !important; cursor: pointer !important; user-select: none !important; list-style: none !important; }
+        details.rc-config-section-card > summary { padding: 1.25rem !important; font-family: var(--font-family, Roboto, Helvetica, Arial, sans-serif) !important; font-size: 1.25rem !important; font-weight: 700 !important; color: var(--text-color, var(--text-primary)) !important; display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: 0.75rem !important; cursor: pointer !important; user-select: none !important; list-style: none !important; }
         details.rc-config-section-card > summary::-webkit-details-marker, details.rc-config-section-card > summary::marker { display: none !important; content: "" !important; }
         details.rc-config-section-card[open] > summary { border-bottom: 1px solid var(--surface-border, var(--border-color)) !important; padding-bottom: 1rem !important; }
         details.rc-config-section-card[open] > summary .hubitat-accordion-icon { transform: rotate(180deg); }
         .rc-cfg-accordion-body { padding: 1.25rem !important; display: flex !important; flex-direction: column !important; gap: 1.25rem !important; width: 100% !important; box-sizing: border-box !important; }
         .rc-cfg-accordion-body .mdl-card__supporting-text { display: flex !important; flex-direction: column !important; gap: 1.25rem !important; width: 100% !important; box-sizing: border-box !important; margin: 0 !important; padding: 0 !important; }
         .rc-cfg-native-heading-hidden { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }
-        .rc-cfg-acc-badge { max-width: 100% !important; white-space: normal !important; text-align: center !important; }
+        .rc-cfg-acc-badge { max-width: 100% !important; white-space: normal !important; height: auto !important; border-radius: 0.75rem !important; text-align: center !important; }
         .rc-config-section-card .mdl-grid { display: flex !important; flex-direction: column !important; gap: 1.25rem !important; position: relative !important; margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; overflow: visible !important; }
         .rc-config-section-card .mdl-grid:not(:has(.mdl-cell:not(.capability):not(.native-config-hidden)):not(:has(.rc-cfg-native-heading-hidden))) { display: none !important; margin: 0 !important; padding: 0 !important; height: 0 !important; }
         .rc-config-section-card .mdl-grid > .form-group:not(:has(.mdl-cell)):not(:has(input:not([type="hidden"]))) { position: absolute !important; width: 0 !important; height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; pointer-events: none !important; }
@@ -220,7 +220,7 @@ String getConfigPageCssBlock() {
         .rc-cfg-accordion-body .mdl-cell:has(> .rc-cfg-native-heading-hidden) { display: none !important; margin: 0 !important; }
         .rc-config-section-card .form-group, .rc-config-section-card .mdl-textfield, .rc-config-section-card .mdl-selectfield, .rc-config-section-card .input-field, .rc-config-section-card .he-input-wrapper, .rc-config-section-card .SumoSelect { margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; display: block !important; position: relative !important; box-sizing: border-box !important; }
         .rc-config-section-card .mdl-textfield:after, .rc-config-section-card .mdl-textfield:before, .rc-config-section-card .mdl-selectfield:after, .rc-config-section-card .mdl-selectfield:before, .rc-config-section-card .mdl-textfield__label:after, .rc-config-section-card .mdl-selectfield__icon, .rc-config-section-card .mdl-selectfield i, .rc-config-section-card .mdl-textfield i.mdl-icon-toggle__label, .rc-config-section-card .form-group i.material-icons, .rc-config-section-card .mdl-cell i.material-icons, .rc-config-section-card .SumoSelect > .CaptionCont, .rc-config-section-card .SumoSelect > .optWrapper, .rc-config-section-card .select-wrapper span.caret { display: none !important; content: none !important; }
-        .rc-config-section-card .p-dropdown.w-full { max-width: 380px !important; height: 2.75rem !important; min-height: 2.75rem !important; }
+        .rc-config-section-card .p-dropdown.w-full { max-width: min(620px, 100%) !important; height: 2.75rem !important; min-height: 2.75rem !important; }
         .rc-config-section-card .p-dropdown.w-full .p-dropdown-label { padding: 0 0.25rem 0 1rem !important; font-family: var(--font-family, Roboto, Helvetica, Arial, sans-serif) !important; font-size: 1rem !important; }
         .rc-config-section-card .control-label, .rc-config-section-card label.mdl-textfield__label, .rc-config-section-card label.mdl-selectfield__label, .rc-config-section-card .rc-poll-interval-label, .rc-config-section-card .mdl-cell label:not(.mdl-switch):not(.mdl-checkbox):not(.rc-pv-switch-label), .rc-config-section-card .form-group > label:not(.mdl-switch):not(.mdl-checkbox):not(.rc-pv-switch-label), .rc-config-section-card .mdl-textfield > label:not(.mdl-switch):not(.mdl-checkbox):not(.rc-pv-switch-label) { font-family: var(--font-family, Roboto, Helvetica, Arial, sans-serif) !important; font-size: 1rem !important; font-weight: 600 !important; color: var(--text-color, var(--text-primary)) !important; margin: 0 0 0.375rem 0 !important; padding: 0 0 0 0.25rem !important; display: flex !important; align-items: center !important; position: static !important; top: auto !important; left: auto !important; transform: none !important; pointer-events: auto !important; width: 100% !important; line-height: 1.4 !important; }
         .rc-config-section-card input[type="number"], .rc-config-section-card input[type="text"], #pollIntervalReadOnly { font-family: var(--font-family, Roboto, Helvetica, Arial, sans-serif) !important; font-size: 1rem !important; height: 2.75rem !important; min-height: 2.75rem !important; padding: 0.5rem 1rem !important; border-radius: 1.5rem !important; border: 1px solid var(--surface-border, var(--border-color)) !important; background: var(--bg-primary) !important; color: var(--text-primary) !important; width: 100% !important; max-width: 380px !important; box-sizing: border-box !important; -moz-appearance: textfield !important; appearance: textfield !important; }
@@ -663,7 +663,7 @@ String renderConfigPageUi2Styles() {
         hubTimeFormat          : getHubTimeFormat(),
         metricCatalog          : metricPickerItems,
         enableCollection       : (settings?.enableCollection != false),
-        pollInterval           : (settings?.pollInterval ?: "1").toString(),
+        pollInterval           : "1",
         retentionDays          : (settings?.retentionDays != null ? (settings.retentionDays as Integer) : 365),
         rememberChildAccordions: isRememberChildAccordionsEnabled(),
         hasAccessToken         : Boolean.valueOf(state?.accessToken != null && state.accessToken.toString().length() > 0),
@@ -1166,7 +1166,7 @@ var dateKey = self.formatLocalDateStr(dt);
 if (!grouped[dateKey]) grouped[dateKey] = [];
 grouped[dateKey].push(item);
 });
-var dateKeys = Object.keys(grouped);
+var dateKeys = Object.keys(grouped), uploadFailedMsg = '';
 for (var j = 0; j < dateKeys.length; j++) {
 var dk = dateKeys[j], incomingLinesForDay = grouped[dk], existingLinesForDay = [];
 var existingText = await self.fetchDateMetricText(dk, true);
@@ -1176,7 +1176,27 @@ existingLinesForDay.forEach(function(item) { if (item && item.epoch) lineMap[ite
 incomingLinesForDay.forEach(function(item) { if (item && item.epoch) lineMap[item.epoch] = item; });
 var mergedLines = Object.values(lineMap).sort(function(a, b) { return (Number(a.epoch) || 0) - (Number(b.epoch) || 0); });
 var fileContent = mergedLines.map(function(item) { return JSON.stringify(self.buildSparsePointObj(item)); }).join('\\n') + '\\n';
-await fetch(self.apiUploadPath, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'rc_hub_metrics_' + dk + '.json', content: fileContent }) });
+try {
+var upResp = await fetch(self.apiUploadPath, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'rc_hub_metrics_' + dk + '.json', content: fileContent }) });
+var upData = null;
+try { upData = await upResp.json(); } catch (ignoreJson) {}
+if (!upResp.ok || (upData && upData.success === false)) {
+uploadFailedMsg = (upData && upData.error) ? upData.error : ('HTTP ' + upResp.status);
+break;
+}
+} catch (upErr) {
+uploadFailedMsg = (upErr && upErr.message) ? upErr.message : 'Network error during upload.';
+break;
+}
+}
+if (uploadFailedMsg) {
+if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Metric file import failed:', uploadFailedMsg);
+if (btnEl) {
+btnEl.innerHTML = '<span class="p-button-icon p-button-icon-left fa-regular fa-triangle-exclamation"></span><span class="p-button-label">Import Failed</span>';
+setTimeout(function() { btnEl.innerHTML = btnEl.getAttribute('data-original-html') || btnEl.getAttribute('data-original-text'); btnEl.disabled = false; }, 2000);
+}
+if (self.showNoticeModal) self.showNoticeModal('Import Failed', 'Could not import metric data: ' + uploadFailedMsg, true);
+return;
 }
 if (btnEl) {
 btnEl.innerHTML = '<span class="p-button-icon p-button-icon-left fa-regular fa-check"></span><span class="p-button-label">Imported (' + importedPoints.length + ')</span>';
@@ -1212,14 +1232,24 @@ if (colName === 'epoch' || colName === 'e') row.e = Number(colVal);
 else if (colName === 'timestamp' || colName === 'time' || colName === 't') {}
 else if (colName === 'annotation' || colName === 'a') row.a = colVal ? colVal.trim() : '';
 else {
-var matchedKey = null, importFromF = false;
+var matchedKey = null, headerTempScale = '';
+if ((colName === 'temp' || colName === 'tp' || colName === 'hubtemperature' || colName === 'hubtemperaturec' || colName === 'hubtemperaturef' || colName === 'temperaturec' || colName === 'temperaturef' || colName === 'tempc' || colName === 'tempf') && (!self.metricOptions || self.metricOptions.temp !== undefined)) {
+matchedKey = 'temp';
+if (colName === 'hubtemperaturef' || colName === 'temperaturef' || colName === 'tempf') headerTempScale = 'F';
+else if (colName === 'hubtemperaturec' || colName === 'temperaturec' || colName === 'tempc') headerTempScale = 'C';
+} else {
 Object.keys(self.metricOptions).forEach(function(k) {
 var titleClean = (self.metricOptions[k] || k).toLowerCase().replace(/[^a-z0-9\u00C0-\u024F]/g, '');
-if (colName === k.toLowerCase() || colName === titleClean) { matchedKey = k; if (k === 'temp' && colName === titleClean && self.isFahrenheitScale && self.isFahrenheitScale()) importFromF = true; }
+if (colName === k.toLowerCase() || colName === titleClean) matchedKey = k;
 });
+}
 if (matchedKey && shortKeyMap[matchedKey] && colVal !== '' && !isNaN(colVal)) {
 var numParsed = Number(colVal);
-if (matchedKey === 'temp' && importFromF) numParsed = Number(((numParsed - 32) * 5 / 9).toFixed(1));
+if (matchedKey === 'temp') {
+var hubIsF = Boolean(self.isFahrenheitScale && self.isFahrenheitScale());
+var srcIsF = headerTempScale ? (headerTempScale === 'F') : hubIsF;
+if (srcIsF) numParsed = Number(((numParsed - 32) * 5 / 9).toFixed(1));
+}
 row[shortKeyMap[matchedKey]] = numParsed;
 }
 }
@@ -1326,7 +1356,7 @@ if (e) { e.preventDefault(); e.stopPropagation(); }
 importRetroBtn.disabled = true;
 if (importRetroErr) { importRetroErr.style.display = 'none'; importRetroErr.textContent = ''; }
 if (importRetroIcon) importRetroIcon.className = 'p-button-icon p-button-icon-left fa-regular fa-spinner fa-spin';
-(importRetroLabel || importRetroBtn).textContent = 'Starting backfill...';
+(importRetroLabel || importRetroBtn).textContent = 'Backfilling...';
 var pollStopped = false, pollBusy = false, pollTimer = null;
 if (self.apiImportEventsStatusPath) {
 pollTimer = setInterval(async function() {
@@ -1337,8 +1367,14 @@ var sep = self.apiImportEventsStatusPath.indexOf('?') !== -1 ? '&' : '?';
 var sr = await fetch(self.apiImportEventsStatusPath + sep + 't=' + Date.now());
 if (!pollStopped && sr.ok) {
 var st = await sr.json();
-if (!pollStopped && st && st.success && st.running && st.message) {
-(importRetroLabel || importRetroBtn).textContent = String(st.message);
+if (!pollStopped && st && st.success && st.running) {
+var curN = Number(st.current || 0), totN = Number(st.total || 0);
+if (totN > 0 && curN > 0) {
+(importRetroLabel || importRetroBtn).textContent = 'Backfilling ' + curN + '/' + totN + '...';
+} else {
+var rawStMsg = String(st.message || '').trim(), mDay = rawStMsg.match(/(\\d+\\s*\\/\\s*\\d+)/);
+(importRetroLabel || importRetroBtn).textContent = mDay ? ('Backfilling ' + mDay[1].replace(/\\s+/g, '') + '...') : 'Backfilling...';
+}
 }
 }
 } catch (ep) {
@@ -1361,7 +1397,7 @@ var fwRegex = /^\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?\$/;
 for (var dIdx = 0; dIdx < pendingDates.length; dIdx++) {
 var dk = pendingDates[dIdx], dayEvs = pendingByDate[dk] || [];
 if (dayEvs.length === 0) continue;
-(importRetroLabel || importRetroBtn).textContent = 'Merging day ' + (dIdx + 1) + '/' + pendingDates.length + ' (' + count + ' added)...';
+(importRetroLabel || importRetroBtn).textContent = 'Backfilling ' + (dIdx + 1) + '/' + pendingDates.length + '...';
 var fText = await self.fetchDateMetricText(dk, true);
 var existingPts = fText ? self.parseMetricContent(fText) : [];
 if (!existingPts || existingPts.length === 0) continue;
@@ -1398,7 +1434,7 @@ dayModified = true; count++;
 }
 }
 if (dayModified) {
-(importRetroLabel || importRetroBtn).textContent = 'Saving day ' + (dIdx + 1) + '/' + pendingDates.length + ' (' + count + ' added)...';
+(importRetroLabel || importRetroBtn).textContent = 'Backfilling ' + (dIdx + 1) + '/' + pendingDates.length + '...';
 var fileContent = existingPts.map(function(item) { return JSON.stringify(self.buildSparsePointObj(item)); }).join('\\n') + '\\n';
 var upResp = await fetch(self.apiUploadPath, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'rc_hub_metrics_' + dk + '.json', content: fileContent }) });
 if (upResp && upResp.ok) daysUpdated++;
@@ -1419,8 +1455,8 @@ if (importRetroIcon) importRetroIcon.className = 'p-button-icon p-button-icon-le
 } else {
 if (importRetroIcon) importRetroIcon.className = 'p-button-icon p-button-icon-left fa-regular fa-check';
 (importRetroLabel || importRetroBtn).textContent = count > 0
-? ('Backfilled ' + countFmt + ' ' + (count === 1 ? 'event' : 'events') + ' (' + daysUpdated + ' ' + (daysUpdated === 1 ? 'day' : 'days') + ')')
-: 'Up to date (0 events added)';
+? ('Backfilled ' + countFmt + ' (' + daysUpdated + 'd)')
+: 'Up to date (0 added)';
 }
 } else {
 var errDetail = (data && data.error) ? data.error : ('HTTP ' + resp.status);
@@ -1449,9 +1485,22 @@ if (e) { e.preventDefault(); e.stopPropagation(); }
 self.showConfirmModal({
 title: 'Clear All Data', htmlMessage: 'This will permanently remove all historical daily data files. Are you sure?', confirmText: 'Clear All Data',
 onConfirm: async function() {
+var origClearHtml = clearBtn.innerHTML;
 clearBtn.disabled = true; clearBtn.textContent = 'Clearing...';
-try { await fetch(self.apiClearPath, { method: 'POST' }); } catch (err) { if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Clear data failed:', err && err.message ? err.message : err); }
+try {
+var resp = await fetch(self.apiClearPath, { method: 'POST' });
+if (!resp.ok) {
+if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Clear data failed: HTTP ' + resp.status);
+clearBtn.disabled = false; clearBtn.innerHTML = origClearHtml;
+if (self.showNoticeModal) self.showNoticeModal('Clear Data Failed', 'Could not clear stored metric files (HTTP ' + resp.status + ').', true);
+return;
+}
 window.location.reload();
+} catch (err) {
+if (typeof console !== 'undefined' && console.warn) console.warn('[Hub Metric Grapher] Clear data failed:', err && err.message ? err.message : err);
+clearBtn.disabled = false; clearBtn.innerHTML = origClearHtml;
+if (self.showNoticeModal) self.showNoticeModal('Clear Data Failed', (err && err.message) ? err.message : 'Unexpected network error while clearing data.', true);
+}
 }
 });
 });

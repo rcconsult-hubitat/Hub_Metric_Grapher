@@ -17,7 +17,7 @@ Open **Configuration & Collection Settings** by clicking **Configure** on the fi
 
 ## 1. Collection and Retention
 
-**Live Summary Badge Example:** `Enabled · 1 Minute · Retention: 1 year (365 days)`
+**Live Summary Badge Example:** `Enabled · 1 min · Retention: 1 year (365 days)`
 
 | Setting | Default | What It Does |
 | :--- | :--- | :--- |

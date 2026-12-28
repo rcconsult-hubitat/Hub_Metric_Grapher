@@ -75,7 +75,7 @@ The parent app subscribes to hub location events and monitors internal hub/radio
 
 | Resource | Footprint & Bounds |
 | :--- | :--- |
-| **Code & HPM Bundle Size** | `2` Apps (Parent + Child Graph) + `6` `#include` Libraries — **`594 KB`** Groovy source (`10,647` lines; **`~106 KB`** compressed HPM library `.zip`) |
+| **Code & HPM Bundle Size** | `2` Apps (Parent + Child Graph) + `6` `#include` Libraries — **`610 KB`** Groovy source (`10,973` lines; **`~109 KB`** compressed HPM library `.zip`) |
 | **File Manager Disk Storage** | **`~8–12 KB/day` (`~50–80 KB/week`, `~3–4 MB/year`)** collecting all `12` hub metrics at full `1`-minute resolution in daily GZIP Columnar Delta v2 archives (`rc_hub_metrics_YYYY-MM-DD.json.gz`; today's live append file compresses nightly at `00:02`), with `365`-day default retention (`1–3,650` days) and a `20 MB` GZIP safety cap |
 | **App `state` & Steady-State RAM** | **`~6–15 KB`** Parent `state` + **`~3–6 KB`** per Child Graph `state` (`0` virtual drivers required; zero time-series points in Hubitat's app database). *Platform compile note:* HPM install/update expands committed JVM memory (`freeOSMemory`) by `~18–28 MB` during `groovyc` compilation |
 | **Background CPU & Flash Wear** | Non-blocking `asynchttpGet` diagnostic reads + **`5-minute` RAM write batching** (up to `288` flash writes/day instead of `1,440`) |

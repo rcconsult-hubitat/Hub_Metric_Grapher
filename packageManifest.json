@@ -1,13 +1,13 @@
 {
   "packageName": "Hub Metric Grapher",
   "author": "Rasmus Christiansen",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "minimumHEVersion": "2.4.0",
-  "dateReleased": "2026-12-27",
+  "dateReleased": "2026-12-28",
   "licenseFile": "https://raw.githubusercontent.com/rcconsult-hubitat/Hub_Metric_Grapher/main/LICENSE",
   "documentationLink": "https://github.com/rcconsult-hubitat/Hub_Metric_Grapher#readme",
   "communityLink": "https://community.hubitat.com/t/release-hub-metric-grapher-modern-ui2-zero-driver-hub-memory-cpu-db-system-event-charts/168333",
-  "releaseNotes": "v1.4.2: Renamed to Hub Metric Grapher (aligning naming across the Hub *er suite) while preserving all existing HPM UUIDs, OAuth tokens, Child Graphs, and rc_hub_metrics_* File Manager archives seamlessly—plus Hub Footprint, Memory & Storage and Troubleshooting, Upgrades & Data Preservation guides.",
+  "releaseNotes": "v1.4.3: Smart 2-tier clustered event annotation pills ((xN) and N events badges with edge clamping) so dense hub event timelines never overlap or clip on charts, plus responsive 3-column KPI cards, wrapping dropdowns, and multi-scale CSV temperature import polish.",
   "bundles": [
     {
       "id": "2b3c4d5e-2000-4b6c-9d0e-1f2a3b4c5d00",

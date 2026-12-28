@@ -95,14 +95,19 @@ Boolean appendHubFileDirect(String fileName, byte[] newEntryBytes) {
 }
 
 synchronized Boolean bufferOrFlushMetricLine(String fileName, String entryJsonLine, Boolean forceFlush = false) {
-    List<String> buf = WRITE_BUFFER.get(fileName)
-    if (buf == null) {
-        buf = new ArrayList<String>()
-        WRITE_BUFFER.put(fileName, buf)
+    Boolean shouldFlush = false
+    synchronized (WRITE_BUFFER) {
+        List<String> buf = WRITE_BUFFER.get(fileName)
+        if (buf == null) {
+            buf = new ArrayList<String>()
+            WRITE_BUFFER.put(fileName, buf)
+        }
+        synchronized (buf) {
+            buf.add(entryJsonLine)
+            shouldFlush = (forceFlush || buf.size() >= 5)
+        }
     }
-    buf.add(entryJsonLine)
-
-    if (forceFlush || buf.size() >= 5) {
+    if (shouldFlush) {
         flushWriteBufferForFile(fileName)
         return true
     }
@@ -110,9 +115,20 @@ synchronized Boolean bufferOrFlushMetricLine(String fileName, String entryJsonLi
 }
 
 synchronized void flushWriteBufferForFile(String fileName) {
-    List<String> buf = WRITE_BUFFER.remove(fileName)
-    if (buf != null && !buf.isEmpty()) {
-        String combined = buf.join("")
+    List<String> drained = null
+    synchronized (WRITE_BUFFER) {
+        List<String> buf = WRITE_BUFFER.remove(fileName)
+        if (buf != null) {
+            synchronized (buf) {
+                if (!buf.isEmpty()) {
+                    drained = new ArrayList<String>(buf)
+                    buf.clear()
+                }
+            }
+        }
+    }
+    if (drained != null && !drained.isEmpty()) {
+        String combined = drained.join("")
         appendHubFileDirect(fileName, combined.getBytes("UTF-8"))
     }
 }
@@ -122,8 +138,11 @@ synchronized void flushWriteBuffer() {
     if (cachedLatest?.data instanceof Map) {
         state.latestMetrics = (Map) cachedLatest.data
     }
-    if (WRITE_BUFFER.isEmpty()) return
-    List<String> keys = new ArrayList<String>(WRITE_BUFFER.keySet())
+    List<String> keys
+    synchronized (WRITE_BUFFER) {
+        if (WRITE_BUFFER.isEmpty()) return
+        keys = new ArrayList<String>(WRITE_BUFFER.keySet())
+    }
     keys.each { String fName ->
         flushWriteBufferForFile(fName)
     }
@@ -134,9 +153,11 @@ List<String> getBufferedLinesForToday() {
         TimeZone tz = location.timeZone ?: TimeZone.getDefault()
         String todayRaw = "rc_hub_metrics_${new Date(now()).format('yyyy-MM-dd', tz)}.json"
         List<String> buf = WRITE_BUFFER.get(todayRaw)
-        if (buf != null && !buf.isEmpty()) {
+        if (buf != null) {
             synchronized (buf) {
-                return new ArrayList<String>(buf)
+                if (!buf.isEmpty()) {
+                    return new ArrayList<String>(buf)
+                }
             }
         }
     } catch (Exception ignored) {}

@@ -8,7 +8,7 @@ import java.util.zip.GZIPOutputStream
 @Field static ConcurrentHashMap<String, Map> MEMORY_CACHE = new ConcurrentHashMap<String, Map>()
 @Field static ConcurrentHashMap<String, List<String>> WRITE_BUFFER = new ConcurrentHashMap<String, List<String>>()
 @Field static ConcurrentHashMap<String, Map> BACKFILL_STATUS = new ConcurrentHashMap<String, Map>()
-@Field static final String STATIC_BUNDLE_VERSION = "v85"
+@Field static final String STATIC_BUNDLE_VERSION = "v87"
 @Field static final Pattern LIB_MARKER_PATTERN = ~/ \/\/ library marker [A-Za-z0-9_.:-]+, line \d+/
 @Field static final Pattern LINE_EDGE_WS_PATTERN = ~/(?m)^[ \t]+|[ \t]+$/
 @Field static final Pattern BLANK_LINES_PATTERN = ~/\r?\n(?:\r?\n)+/
@@ -47,7 +47,7 @@ definition(
     author: "Rasmus Christiansen",
     description: "Diagnostic monitor with Dark/Light Theme Auto-Toggle, resilient Chart.js rendering, Metric-Embedded Event Annotations, native File Manager GZIP rollover, hardened endpoints, native Hubitat UI2 styling, and Child Graph Sub-Apps.",
     category: "Utility",
-    version: "1.4.2",
+    version: "1.4.3",
     iconUrl: "",
     iconX2Url: "",
     installOnOpen: true,
@@ -575,8 +575,13 @@ String getCombinedParentCssBlock() {
     }
 }
 
+String getParentStaticBundleVersion() {
+    return STATIC_BUNDLE_VERSION
+}
+
 Map getChildSharedJsBlocks() {
     return [
+        staticVersion: STATIC_BUNDLE_VERSION,
         jsPrelude    : getSharedJsPrelude(),
         dataAndLiveJs: getSharedDataAndLiveJs()
     ]
@@ -1534,7 +1539,13 @@ void persistMeasurementRecord(Map context) {
             state.knownDates.sort()
         }
 
-        int bufCount = WRITE_BUFFER.get(fileName)?.size() ?: 0
+        List<String> curBuf = WRITE_BUFFER.get(fileName)
+        int bufCount = 0
+        if (curBuf != null) {
+            synchronized (curBuf) {
+                bufCount = curBuf.size()
+            }
+        }
         debugLog("persistMeasurementRecord: Sampled ${timestamp} -> ${flushed ? 'flushed to ' + fileName : 'buffered in RAM (' + bufCount + '/5)'}")
     } catch (Exception e) {
         errorLog("persistMeasurementRecord exception: ${e.message}")

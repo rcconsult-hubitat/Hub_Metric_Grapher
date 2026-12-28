@@ -2,6 +2,17 @@
 
 All notable user-facing changes to **Hub Metric Grapher** (`rcHubMetricGraph`) are documented in this file.
 
+## [1.4.3] - 2026-12-28
+
+### Changed
+
+- Upgraded Chart.js **Event Annotations** with smart 2-tier horizontal clustering and chart-edge clamping—automatically grouping dense markers into clean `(×N)` or `N events` summary pills so labels never stack into overlapping pyramids or clip at chart borders.
+- Updated the 3-column summary KPI grid (`lg:col-4`) and PrimeVue dropdown triggers for clean text fit across `1280px` laptop and desktop screens.
+
+### Fixed
+
+- Improved CSV metric import to recognize both `°C` and `°F` temperature headers regardless of current hub temperature scale, restored default metric visibility when clicking **Reset to Default** in Child Graphs, and tightened RAM write-buffer synchronization and Child static bundle cache keys.
+
 ## [1.4.2] - 2026-12-27
 
 ### Added

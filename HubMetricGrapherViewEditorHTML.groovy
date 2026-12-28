@@ -123,6 +123,8 @@ String getSubAppCssBlock() {
         details.hubitat-accordion > summary .hubitat-summary-right .rc-meta-pill {
             max-width: 100%;
             white-space: normal;
+            height: auto;
+            border-radius: 0.75rem;
             text-align: center;
         }
         #generalSettingsAccordion > .rc-accordion-body, #urlsAccordion .rc-urls-fields {
@@ -156,6 +158,7 @@ String getSubAppCssBlock() {
         }
         .rc-date-range-inline {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             gap: 0.5rem;
             margin-top: 0.5rem;
@@ -164,9 +167,10 @@ String getSubAppCssBlock() {
             border: 1px solid var(--surface-border, var(--border-color));
             border-radius: var(--border-radius, 0.5rem);
         }
-        .rc-date-range-inline .p-dropdown {
-            flex: 1 1 0;
-            min-width: 0;
+        .rc-date-range-inline .p-dropdown, .rc-date-range-inline .p-dropdown.rc-pv-dropdown-compact {
+            flex: 1 1 130px !important;
+            min-width: 130px !important;
+            max-width: none !important;
         }
         #chartsLoadingSpinner {
             display: flex;
@@ -321,6 +325,7 @@ String getSubAppCssBlock() {
         }
         .rc-chart-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; flex-wrap: wrap; gap: 0.5rem; }
         .rc-chart-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-left: auto; }
+        .rc-chart-badges .rc-meta-pill { white-space: nowrap; flex-shrink: 0; }
         .rc-chart-canvas-wrap { position: relative; height: 260px; max-height: 260px; width: 100%; }
         .rc-smoothing-help-popup { width: 400px !important; max-width: calc(100vw - 24px) !important; }
         .ann-group-section {
@@ -554,7 +559,7 @@ String renderSubAppPageHtml(Long childId, String childToken, Map cfg) {
         rememberChildAccordions: rememberChildAccordions
     ])
 
-    String parentStaticVer = (boot.staticVersion ?: "v84").toString()
+    String parentStaticVer = (boot.staticVersion ?: "v87").toString()
     String modeSuffixEnc = URLEncoder.encode((boot.modeCacheSuffix ?: "").toString(), "UTF-8")
     String mountFn = "_rcMountMetricChildEditor_${CHILD_STATIC_VERSION}"
 
@@ -1157,10 +1162,11 @@ String getSharedEditorMethodsJs() {
                     self.metricOrder = Object.keys(self.metricOptions);
                     self.metricVisibility = {};
                     self.metricOrder.forEach(function(k) {
-                        self.metricVisibility[k] = false;
+                        self.metricVisibility[k] = true;
                     });
                     self.renderMetricOrderList();
                     self.updateSuggestedSubAppName(false);
+                    if (self.updateChildAccordionBadges) self.updateChildAccordionBadges();
                     if (self.renderAllCharts) self.renderAllCharts();
                     if (self.onConfigChanged) self.onConfigChanged(true);
                 });
@@ -1420,6 +1426,7 @@ String getSharedEditorMethodsJs() {
                     });
                     self.currentAnnotation = 'true';
                     self.renderAnnotationList();
+                    if (self.updateChildAccordionBadges) self.updateChildAccordionBadges();
                     if (self.renderAllCharts) self.renderAllCharts();
                     if (self.onConfigChanged) self.onConfigChanged(true);
                 });
